@@ -1,0 +1,33 @@
+// Exercise the simplified interface through actual disclosure controls.
+const {chromium}=require('playwright-core'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),{pathToFileURL}=require('node:url');
+let browser;const checks=[];
+(async()=>{
+ browser=await chromium.launch({executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe',headless:true});
+ const page=await browser.newPage({viewport:{width:1440,height:1050},acceptDownloads:true});const errors=[];page.on('pageerror',e=>errors.push(e.message));
+ await page.goto(pathToFileURL(path.resolve('public/Satr.html')).href);
+ assert.equal(await page.isDisabled('#save'),true);await page.check('#workspaceReviewed');assert.equal(await page.isDisabled('#save'),false);
+ const download=page.waitForEvent('download');await page.click('#save');const file=await download;
+ assert.ok(!fs.readFileSync(await file.path(),'utf8').includes('ines.m@example.test'));assert.equal(await page.isDisabled('#save'),true);
+ checks.push('Review gates a protected export and is consumed after download');
+ await page.check('#workspaceReviewed');await page.locator('#src mark').first().click();
+ assert.equal(await page.isVisible('#items'),true);const select=page.locator('#items select').first(),original=await select.inputValue();
+ await select.selectOption(original==='PERSON'?'ORG':'PERSON');assert.equal(await page.isChecked('#workspaceReviewed'),false);await page.click('#undo');assert.equal(await select.inputValue(),original);
+ checks.push('Inspection opens folded corrections; edits revoke approval and undo remains available');
+ await page.locator('#qadrAdvanced>summary').click();await page.selectOption('#mode','strict');assert.equal(await page.isDisabled('#save'),true);await page.selectOption('#mode','advanced');
+ await page.click('#nxTab');assert.equal(await page.isVisible('.qadr-empty-result'),true);assert.equal(await page.isVisible('#nxReveal'),false);
+ await page.click('#nxDemo');await page.check('#nxReconciled');await page.click('#nxRun');await page.waitForFunction(()=>!document.getElementById('nxRun').disabled);
+ assert.equal(await page.isVisible('.qadr-empty-result'),false);assert.equal(await page.isVisible('#nxReveal'),true);assert.equal(await page.isDisabled('#nxApprove'),true);
+ while(!await page.isDisabled('#nxReveal'))await page.click('#nxReveal');assert.equal(JSON.parse(await page.innerText('#nxOutput')).debt_ratio_pct,'25.00');
+ await page.check('#nxApprove');await page.fill('#nx_income','121000');assert.equal(await page.isDisabled('#nxExport'),true);assert.equal(await page.isVisible('.qadr-empty-result'),true);
+ checks.push('Nexus reveals results only after computation and preserves progressive review and invalidation');
+ await page.click('#trustTab');await page.locator('#qadrTrustAdvanced>summary').click();await page.selectOption('#providerSelect','satr-ner-dz');await page.click('#ws');
+ assert.equal(await page.isDisabled('#save'),true);assert.equal(await page.isVisible('#localExportStatus'),true);
+ await page.click('#trustTab');await page.selectOption('#providerSelect','embedded');
+ await page.locator('#qadrMore>summary').click();await page.click('#ev');assert.equal(await page.locator('#qadrMore').evaluate(e=>e.open),false);
+ await page.setInputFiles('#labImport',path.resolve('evaluation/benchmark.json'));await page.waitForFunction(()=>document.getElementById('labStatus').textContent.includes('validated'));
+ checks.push('Advanced provider failure keeps export blocked and its status visible; Lab remains accessible from More');
+ await page.locator('#qadrMore>summary').click();await page.click('#security');await page.locator('#qadrSecurityDetails>summary').click();assert.equal(await page.isVisible('#quality'),true);
+ await page.locator('#qadrMore>summary').click();await page.locator('nav a[href="#integrations"]').click();assert.equal(await page.isVisible('#integrations'),true);assert.equal(await page.isVisible('#workspace'),true);
+ assert.deepEqual(errors,[]);checks.push('Security details and Guard links remain reachable; no JavaScript errors');
+ fs.writeFileSync('evaluation/qadr-simplified.json',JSON.stringify({checks,errors},null,2)+'\n');checks.forEach(c=>console.log('PASS '+c));await browser.close();
+})().catch(async e=>{console.error(e);if(browser)await browser.close();process.exitCode=1});

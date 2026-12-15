@@ -1,19 +1,28 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
-<title>Satr Guard</title><link rel="stylesheet" href="guard.css"></head>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; font-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>QADR Guard</title><link rel="stylesheet" href="guard.css"></head>
 <body>
-<header><div><svg viewBox="0 0 36 38"><path stroke-width="4" d="M30 13V8L18 3 5 8v11q0 10 13 16l5-3M6 23l15-9M13 26l17-10v4q0 5-4 9"/></svg>Satr Guard</div><span>● &nbsp; Local only</span></header>
+<header><div>QADR_MARKQADR Guard</div><span>● &nbsp; Local only</span></header>
 <main>
+<label>العربية / FR / EN <select id="guardLanguage" aria-label="Interface language"><option value="en">English</option><option value="fr">Français</option><option value="ar">العربية</option></select></label>
+<label id="monitorLabel" hidden><input type="checkbox" id="monitorConsent"> Enable local clipboard monitoring</label>
 <section id="banner"><strong id="status">Chat protection active</strong><p id="scope">Paste and attachment checks on Claude, ChatGPT, Gemini, Copilot, DeepSeek and Perplexity. Reload existing tabs after installing.</p></section>
 <div id="notice" hidden><b id="warn"></b><p id="reason"></p><button id="inspect">Review · مراجعة</button> <button id="dismiss">Dismiss · تجاهل</button></div>
 <div class="row"><label for="text" id="title">Review text</label><button id="clear">Clear</button></div>
 <textarea id="text" dir="auto" autocomplete="off" spellcheck="false" placeholder="Paste text here or choose a Word or text file…"></textarea>
 <div id="counts" role="status">Use fictional data only · بيانات تجريبية فقط</div>
-<div class="actions"><button id="scan">Mask text · إخفاء</button><button id="pick">Open TXT / DOCX</button><input type="file" hidden id="file" accept=".docx,.txt"></div>
+<label>Editor policy · سياسة المحرر <select id="guardPolicy"><option value="BANKING_DEFAULT">Banking default</option><option value="CUSTOMER_SUPPORT">Customer support</option><option value="STATISTICAL_ANALYSIS">Statistical analysis</option></select></label>
+<div class="actions"><button id="scan">Mask text · إخفاء</button><button id="pick">Open TXT / DOCX / JSON</button><input type="file" hidden id="file" accept=".docx,.txt,.json"></div>
 <div class="actions" id="output" hidden><button id="apply">Copy reviewed text</button><button id="save">Save TXT</button></div>
+<section id="responseTools" hidden>
+<button id="newSession">Create local response tokens</button>
+<div id="responseReview" hidden><p>Paste the protected response. Tokens expire in five minutes.</p>
+<textarea id="response" dir="auto" aria-label="Protected reply" spellcheck="false" autocomplete="off" maxlength="12000"></textarea>
+<button id="reveal">Reveal locally · استرجاع محلي</button>
+<pre id="sensitiveReply" dir="auto"></pre></div></section>
 <p id="msg" role="status"></p>
-<footer>Review before sharing. Names may be missed. Word files are converted to plain body text. No document history is saved by Satr.</footer>
+<footer>Review before sharing. Names may be missed. Word files are converted to plain body text. No document history is saved by QADR.</footer>
 </main>
-<script src="engine.js"></script><script src="word.js"></script><script src="common.js"></script><script src="window.js"></script>
+<script src="engine.js"></script><script src="word.js"></script><script src="common.js"></script><script src="i18n.js"></script><script src="completion-i18n.js"></script><script src="common-i18n.js"></script><script src="guard-i18n.js"></script><script src="import-i18n.js"></script><script src="window.js"></script>
 </body></html>

@@ -13,8 +13,8 @@ with zipfile.ZipFile(source) as runtime,zipfile.ZipFile(out,'w',zipfile.ZIP_DEFL
   if item.is_dir() or item.filename=='resources/default_app.asar':continue
   name='Satr Guard.exe' if item.filename=='electron.exe' else item.filename
   package.writestr('Satr Guard/'+name,runtime.read(item))
- for f in (base/'dist/desktop').iterdir():
-  if f.is_file():package.write(f,'Satr Guard/resources/app/'+f.name)
+ for name in ['guard.html','guard.css','icon.png','engine.js','word.js','window.js','common.js','local.cjs','main.cjs','package.json','preload.cjs','i18n.js','completion-i18n.js','common-i18n.js','guard-i18n.js']:
+  package.write(base/'dist/desktop'/name,'Satr Guard/resources/app/'+name)
  package.write(base/'README.md','Satr Guard/README.md')
 with zipfile.ZipFile(out) as z:
  assert z.testzip() is None and 'Satr Guard/Satr Guard.exe' in z.namelist()

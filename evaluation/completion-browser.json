@@ -1,0 +1,6 @@
+{
+  "date": "2026-12-14T12:27:18.290873+00:00",
+  "command": "node tools/completion_browser.cjs",
+  "exit_code": 0,
+  "output": "PASS Startup and explicit Workspace approval\nPASS Classification annotation is reversible and invalidates consent\nPASS Structured field request requires its own approval and preserves task gate\nPASS Policy mutation revokes approval and local-only policy blocks external output\nPASS Lab imports actual aggregates and rejects corrupted counts\nPASS Unavailable future model visibly blocks every product disclosure\nPASS Arabic and French new surfaces preserve document text and layout\nPASS Session clear removes imported evidence\nPASS Guard editor multilingual smoke without clipboard access\nCompletion browser scenarios: 9\n"
+}

@@ -1,0 +1,25 @@
+{
+  "checked_at_utc": "2026-12-14T14:37:39.104702+00:00",
+  "source": "https://api.osv.dev/v1/query",
+  "complete_transitive_audit": false,
+  "packages": [
+    {
+      "name": "playwright-core",
+      "version": "1.58.2",
+      "status": "queried",
+      "advisories": []
+    },
+    {
+      "name": "electron",
+      "version": "45.7.0",
+      "status": "queried",
+      "advisories": []
+    },
+    {
+      "name": "pdfjs-dist",
+      "version": "6.5.438",
+      "status": "queried",
+      "advisories": []
+    }
+  ]
+}

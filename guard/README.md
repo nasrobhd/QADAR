@@ -1,5 +1,31 @@
 # Satr Guard • حماية الحافظة والمرفقات
 
+Final local update (14 December 2026): TXT/JSON/DOCX reads now receive an abort signal on cancellation/replacement. Shared DOCX parsing includes headers, footers, notes and comments and rejects unsafe/malformed parts. PDF remains blocked in Guard; use the offline Workspace for PDF. Native clipboard, installed MV3 and live-site coverage remain unverified; current checks use isolated harnesses.
+
+## V2 experimental integration
+
+Build from the repository root with `py guard/build.py`. See the
+[local runbook](../docs/V2.md). Guard now uses shared banking and neural
+detection, reviews TXT, DOCX body text and JSON text envelopes, and checks
+edited outputs before approval. The manual editor supports three policies
+and five-minute local response reveal. Clipboard alerts and intercepted site
+inputs use BANKING_DEFAULT. Opening a real site can expose inserted content to
+that site's scripts. No installed MV3, OS clipboard or real-site test was run.
+Use only dedicated fictional-data environments. Older published packages
+do not contain these local changes.
+
+## Historical installation notes
+
+**Local branch update (2026-12-14):** main-process replacement now requires a
+successful review of the current proposal and rejects malformed IDs. Synchronous
+clipboard APIs avoid a JavaScript scheduling gap; the OS check/write race still
+exists. File scanning keeps a cancellable dialog, and cancelled/stale results are
+discarded. Selected invisible controls are rejected instead of silently removed.
+Run `node guard/consent_test.cjs` for a fake clipboard, and
+`node tools/browser_test.cjs --guard` after the JS-only tooling bootstrap for local
+DOM mocks. Neither touches the host clipboard. These new tests do not establish
+native Electron or installed MV3 behavior; published 1.0 archives are unchanged.
+
 **استعمل بيانات وهمية فقط.** التطبيق يخدم محليًا. افتح التطبيق وخليه مصغّر. يراقب النص في الحافظة طول ما هو مفتوح. كي يلقى بيانات حساسة يطلب منك تراجع النسخة المقنّعة. الحافظة ما تتبدلش حتى تضغط «موافق». إذا رفضت، المراقبة تبقى خدامة. كي تغلق البرنامج تتوقف.
 
 **Use fictional examples only.** The desktop app and browser extension run independently of satr-c4-ffmly.vercel.app. Install both for clipboard monitoring and supported chat attachment checks. Neither product guarantees that sensitive information will never leave your device.
@@ -35,3 +61,21 @@ A changed clipboard invalidates a pending proposal. Recopying the identical valu
 From the repository root run `python3 guard/build.py` to copy the shared detection engine and DOCX reader into guard/dist. Load guard/dist/extension or run `npm install && npm start` from guard/dist/desktop. Electron is pinned to 45.7.0. Build the Windows archive with `python3 guard/package_windows.py /path/to/electron-v45.7.0-win32-x64.zip` using the official release from https://github.com/electron/electron/releases/tag/v45.7.0. The script verifies the upstream SHA-256 and keeps the runtime licenses.
 
 With Python Playwright installed, run `CHROMIUM=/path/to/chrome-for-testing python3 guard/extension_test.py`. Use a disposable desktop with a separate clipboard for guard/desktop_test.cjs. This test overwrites the test clipboard. Set SATR_ISOLATED_TEST=yes and launch the script with Electron only in that isolated session.
+# Latest local demonstration build
+
+Run `py guard/build.py` from the repository root. The updated browser ZIP is
+`public/Satr-Guard-Extension.zip`; the unpacked extension is `guard/dist/extension`.
+Load it in an isolated Chrome/Edge profile and reload the target tab. Open the
+Guard popup/editor to switch AR/FR/EN. The paste/attachment dialog also has a
+language selector and does not change the host site's language or direction.
+
+The desktop source is generated in `guard/dist/desktop`. Run it with the reviewed
+Electron runtime specified by its package, or package an existing pinned archive
+using `guard/package_windows.py`. No compatible native runtime archive was found
+or downloaded in this mission, so no new native Windows binary was claimed.
+Monitoring starts **paused**: explicitly enable local clipboard monitoring first.
+Disabling it invalidates pending review and stops reads. Manual editor copy still
+requires an explicit action. Synthetic main-process mocks and a real-browser
+editor smoke check passed; installed MV3/live-site/native clipboard checks remain
+deferred. Custom website controls can bypass interception.
+

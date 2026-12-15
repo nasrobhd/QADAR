@@ -14,7 +14,7 @@
         },
         {
           "key": "Content-Security-Policy",
-          "value": "default-src 'none'; script-src 'sha256-esiu3OnZ5ESugS0vxri9Vsp9wUZYVMDp3S/AoQez1+k=' 'sha256-hMFHAaK7tBytb02Xx5IlpxZ/uWbCLlXknECzmlKofJo=' 'sha256-fjl8ZqM8o3rXTQqNu/Qkk2r+CKe31tmI+2QfcgAKinU='; style-src 'unsafe-inline'; img-src data:; media-src 'self'; frame-ancestors 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; connect-src 'none'"
+          "value": "default-src 'none'; script-src 'sha256-Ljzhs8jrLDUKBwtg66xr1ujo0qjN755GwJwHeiXTxZw=' 'sha256-Bu4xvmk8zDxTM+pv0PfuqH1dTk6Egrn3SJ2g4AfLI18=' 'sha256-hMFHAaK7tBytb02Xx5IlpxZ/uWbCLlXknECzmlKofJo=' 'sha256-Quh0P7mq/RXmqn1I/O0eRKPXiaE6f7BFxa/oakGDw9k=' 'sha256-bloH+6wcg00tIwnaLgZ/kQiCJGbhW40OYJs7mMPb7eM='; style-src 'unsafe-inline'; font-src data:; img-src data:; media-src 'self'; frame-ancestors 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; connect-src 'none'; worker-src blob:"
         },
         {
           "key": "Referrer-Policy",

@@ -1,10 +1,18 @@
 (()=>{
  // Cancel the original event synchronously. Only a reviewed replacement may be dispatched.
+ const siteEditors=new Map([
+  ['chatgpt.com','#prompt-textarea'],['claude.ai','.ProseMirror'],
+  ['gemini.google.com','rich-textarea [contenteditable=true]'],
+  ['copilot.microsoft.com','[role=textbox][contenteditable=true]'],
+  ['chat.deepseek.com','[role=textbox][contenteditable=true]'],
+  ['www.perplexity.ai','[data-lexical-editor=true]']
+ ])
+ const editorSelector=[siteEditors.get(location.hostname),'[contenteditable=true]','[contenteditable=""]','[contenteditable=plaintext-only]'].filter(Boolean).join(',')
  const own=new WeakSet(),waiting=new WeakSet()
  let current=null,serial=0
  function close(){
   serial++
-  if(current){clearTimeout(current.timer);current.host.remove();current=null}
+  if(current){current.controller?.abort();clearTimeout(current.timer);current.stopTranslation?.();current.host.remove();current=null}
  }
  function show(title,info,result,apply){
   close()
@@ -19,44 +27,58 @@
   let edit
   if(result){
    el('p',summary(result),panel)
-   edit=el('textarea',result.out,panel);edit.dir='auto';edit.spellcheck=false;edit.maxLength=150000
+   edit=el('textarea',result.out,panel);edit.dir='auto';edit.spellcheck=false;edit.maxLength=12000
    edit.setAttribute('aria-label','Review protected text')
    el('small','راجع النص قبل الموافقة. Check for missed names. Only this text will be used.',panel)
+  }
+  const warning=el('small','',panel)
+  warning.setAttribute('role','alert')
+  function reviewed(){
+   try{checkEditedOutput(edit.value,result);return true}
+   catch(err){warning.textContent=err.message;return false}
   }
   const actions=el('div','',panel)
   function button(label,fn){el('button',label,actions).onclick=e=>{if(e.isTrusted)fn()}}
   if(!result&&apply)button(apply.label,()=>{close();apply.send()})
   if(result){
-   if(apply)button(apply.label,()=>{if(!edit.value.trim())return;const value=edit.value;close();apply.send(value)})
-   button('Save TXT',()=>saveCopy(edit.value))
-   button('Copy',async()=>{try{await navigator.clipboard.writeText(edit.value);close()}catch{edit.select();el('small','Use Ctrl+C to copy the selection.',panel)}})
+   if(apply)button(apply.label,()=>{if(!reviewed())return;const value=edit.value;close();apply.send(value)})
+   button('Save TXT',()=>{if(reviewed())saveCopy(edit.value)})
+   button('Copy',async()=>{if(!reviewed())return;const id=serial;try{await navigator.clipboard.writeText(edit.value);if(serial===id)close()}catch{warning.textContent='Copy unavailable.'}})
   }
   button('Cancel · إلغاء',close)
   panel.oncancel=close
   document.documentElement.append(host)
   current={host,timer:setTimeout(close,120000)}
+  if(typeof SatrCopy!=='undefined'){
+   const label=el('label','العربية / FR / EN ',panel),language=el('select','',label)
+   language.setAttribute('aria-label','Interface language')
+   for(const [value,text]of [['en','English'],['fr','Français'],['ar','العربية']])language.add(new Option(text,value))
+   language.value=SatrI18n.language;language.onchange=()=>SatrI18n.set(language.value,root)
+   current.stopTranslation=SatrCopy.observe(root);SatrI18n.set(language.value,root)
+  }
   panel.showModal()
  }
  const fail=msg=>show('Stopped · توقّف الإرسال',msg)
  function stop(e){e.preventDefault();e.stopImmediatePropagation()}
  function fire(target,event){own.add(event);return target.dispatchEvent(event)}
  function attach(target,s){
-  if(!target.isConnected)return show('Choose a new attachment','The original picker closed. Save this TXT and attach it manually.',{out:s,hits:[]})
+  if(!target.isConnected||target.type!=='file'||target.files.length)return show('Choose a new attachment','The original picker closed. Save this TXT and attach it manually.',{out:s,hits:[]})
   const dt=new DataTransfer()
   dt.items.add(new File([s],'satr-protected.txt',{type:'text/plain'}))
   target.files=dt.files
   for(const name of ['input','change'])fire(target,new Event(name,{bubbles:true,composed:true}))
  }
  function files(list,target){
-  if(list.length!==1)return fail('Choose one TXT or DOCX at a time.')
-  if(!/\.(txt|docx)$/i.test(list[0].name))return fail('Unsupported file. Select TXT or DOCX. Images and PDFs cannot be reviewed.')
+  if(list.length!==1)return fail('Choose one TXT, JSON or DOCX at a time.')
+  if(!/\.(txt|docx|json)$/i.test(list[0].name))return fail('Unsupported file. Select TXT, JSON or DOCX. Images and PDFs cannot be reviewed.')
   show('File paused · رفع الملف متوقّف','توافق نفحص الملف محليًا قبل الرفع؟ Allow a local scan? Only a reviewed TXT copy can be attached.',null,{label:'Scan locally · موافق',send:()=>readFiles(list,target)})
  }
  async function readFiles(list,target){
-  close();const id=serial
-  if(list.length!==1)return fail('Choose one TXT or DOCX at a time. No files were forwarded by Satr.')
+  show('Scanning locally · فحص محلي','The file is being read locally. Cancel to discard this scan. Nothing has been attached.')
+  const id=serial,controller=new AbortController();current.controller=controller
+  if(list.length!==1)return fail('Choose one TXT, JSON or DOCX at a time. No files were forwarded by Satr.')
   try{
-   const r=await inspectFile(list[0])
+   const r=await inspectFile(list[0],{signal:controller.signal})
    if(id!==serial)return
    show(r.hits.length?'Sensitive file · بيانات حساسة':'Review attachment · راجع الملف',
     target?'Approve to attach a plain TXT copy. The original stays unchanged.':'Save or copy the reviewed text, then attach or paste it manually.',r,
@@ -86,7 +108,7 @@
   if(!r.hits.length&&r.out===s)return
   stop(e)
   const simple=t instanceof HTMLTextAreaElement||t instanceof HTMLInputElement
-  const editor=simple?t:t.closest?.('[contenteditable=true],[contenteditable=""],[contenteditable=plaintext-only]')
+  const editor=simple?t:t.closest?.(editorSelector)
   const range=!simple&&getSelection()?.rangeCount?getSelection().getRangeAt(0).cloneRange():null
   const start=simple?t.selectionStart:0,end=simple?t.selectionEnd:0
   const before=simple?t.value:editor?.textContent

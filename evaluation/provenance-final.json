@@ -1,0 +1,32 @@
+{
+  "date": "2026-12-14",
+  "checks": [
+    {
+      "file": "train.jsonl",
+      "matches": true
+    },
+    {
+      "file": "dev.jsonl",
+      "matches": true
+    },
+    {
+      "file": "test.jsonl",
+      "matches": true
+    },
+    {
+      "file": "challenge.jsonl",
+      "matches": true
+    },
+    {
+      "file": "blind-candidate-v1/candidate.jsonl",
+      "matches": true
+    },
+    {
+      "file": "c4-final-v1/test.jsonl",
+      "matches": true
+    }
+  ],
+  "method": "Read-only SHA-256 comparison against existing manifests; no regeneration, annotation changes or model training",
+  "independent_annotation": false,
+  "provenance_review": "docs/PROVENANCE_REVIEW.md"
+}

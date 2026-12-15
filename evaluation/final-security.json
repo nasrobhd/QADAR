@@ -1,0 +1,16 @@
+{
+  "date": "2026-12-14",
+  "scope": "Synthetic browser assertions; clock advancement and download sink are controlled test doubles",
+  "checks": [
+    "Reject lone-surrogate JSON",
+    "Reject lone-surrogate export",
+    "workspaceReviewed available for synthetic review",
+    "workspaceReviewed expiry blocks download",
+    "policyReviewed available for synthetic review",
+    "policyReviewed expiry blocks download",
+    "privacyApproved available for synthetic review",
+    "privacyApproved expiry blocks download",
+    "Unsignalled role mutation invalidates policy approval",
+    "Lab rejects non-boolean completeness flag"
+  ]
+}

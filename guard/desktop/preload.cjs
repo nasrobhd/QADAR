@@ -1,5 +1,6 @@
 const {contextBridge,ipcRenderer}=require('electron')
 contextBridge.exposeInMainWorld('satrDesktop',{
+ monitor:enabled=>ipcRenderer.invoke('monitor',enabled),
  onAlert:fn=>ipcRenderer.on('alert',(_,data)=>fn(data)),
  review:id=>ipcRenderer.invoke('review',id),
  dismiss:id=>ipcRenderer.send('dismiss',id),

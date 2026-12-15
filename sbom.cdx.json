@@ -1,0 +1,832 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.5",
+  "version": 1,
+  "metadata": {
+    "component": {
+      "type": "application",
+      "name": "satr-c4",
+      "version": "2431b3aab1330c15aeaeb863b51bdd72a6f670dc-working-tree"
+    },
+    "properties": [
+      {
+        "name": "satr:scope",
+        "value": "source inventory plus declared tools; not full runtime/transitive SBOM"
+      }
+    ]
+  },
+  "components": [
+    {
+      "type": "file",
+      "name": "src/advanced.js",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "7e5417e06a8cd97791c391960dfcefa4aaaba8e1c17a93516ba6fe0494c72ee8"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "src/app.js",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "acd983ddb5e221767fa48ab63ea010889ba082c4b586fbcb1bb976436128a1e5"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "src/checks.js",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "4a3642d86785a74cb40260b1453a98564dd6fde4d74f8deabd42af85fb39170d"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "src/common-i18n.js",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "379d2f44a841a6a805b2106b7ed8fefe5fa2437d0a9b52e9b7801aaf68bba8a1"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "src/completion-i18n.js",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "793b1a457469aea05a179cff90c619d25496236baa5d91aa16443b725c24a5b0"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "src/completion-ui.js",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "6c5b515312eb602ba7181b1615c9945d8ae85d40f82c1871177ea8344d2c4cf7"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "src/data.js",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "4a959fd6e6dca87697e4761cac7a89de6d4a1b2c943b97071b134a501f618e37"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "src/disclosure.js",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "82a2de14d42ee37528390ad38b387a8535f957ba2747e6ea4dbbbe4421cc371d"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "src/engine-bundle.json",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "32b6c3a300d2fcb06121b36fd4ed307194531bcf8bca341836da539bd40d2880"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "src/engine.js",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "a53a92cbf60297acc08e0d3c8c365120d50f5b5384d2c1a5fee4272fcc748ac8"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "src/export.js",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "278db4e21c59d132620d2810e2370ab9c980e0256c5589d33c61ce1ad704b1c4"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "src/final-ui.js",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "033b9a77dd8290d2c79e5a5c0d8e4a3691abe10c128767081a63e41f502708bf"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "src/guard-i18n.js",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "4d511cda1ae618eae1933aa64c06a265932e7c4e8a95489eb83a011b1b597acb"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "src/i18n.js",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "3feac5bfbfa19c58f434d844251442e4e5ed3e9ea202cb963c6d2b14a03a9dbc"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "src/import-i18n.js",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "de6a0b37421c9d20faf019d98232fa548c7cd5be1d338cff832595789016bf3e"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "src/import.js",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "53e5fb63ade84dd95f79ccfc5a994da8246af0d0f971199eae19d46c9e882740"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "src/inspection.js",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "79e45c09fd0704818c1fa9301a60568e0bb71773e3f2abeb4f3217840f8ef971"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "src/intelligence-ui.js",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "c09afb49cf44965e7a068381fd55fcd80f72edb7d908a6dde06649eac24b6e1c"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "src/lab.js",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "e067d8244bd235a9a14f3132f362111680c2831227674169663346b2e3dbee65"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "src/legacy-i18n.js",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "c68493e2d485a892b072d21616247c31abf84e9080cb0ed1d7972ccae4ab6d68"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "src/model-runtime.js",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "d5cf949af6ff18dc1bb80f325aaf73afa540e212e0a484d133dcc88393520f46"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "src/neural-weights.js",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "206721120d391c9a5a9cc6d9eac50396f94b37512370403bdb3a4f998b50857a"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "src/neural.js",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "1d1caccf0f2e86f3bb5c55d9f3118e4b8d22412e62bcd02d16ce777bc96e7004"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "src/nexus.js",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "2208ea2feb42946df573f723c103567920a53ad08416597622e56b755c9e1a8c"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "src/pdf-worker.js",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "2ffbbc528f3f41ffa400613dd14a120e751efc2802ef83e93c1d49c4a85566eb"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "src/policy-ui.js",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "5d2fe03d3366e62df0069fdf05fb3f5850cefd3ae1d4f19e36edefd1c653fce4"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "src/policy.js",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "897943a58262385c662e2ff0e282c1d376843792228535804b0f9deb63af93de"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "src/product-pitch.html",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "04f556c46d782aca47b57bc50eddd9395daf825081af09fe4951a122e8877c9d"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "src/product-ui.js",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "b2db96bf2c7e53a45d70ee15ec58379c022a7691a81f09bcdf40566e1101f20d"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "src/product.css",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "7cc59d205d929bd39061a9d2fdf0867b50d0f9202346e280097f62e031adbf68"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "src/product.html",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "2043466a4a9aeee637183ae303ed9966bb02a94f0ace852de55493a404b94018"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "src/protection.js",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "1cd9dc47d32ba7e2e8ac921fa86d48dec91e3e4fbe098a09db505d8be8df46db"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "src/provider.js",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "d2fc4023938363343d33729db9fde65cd13205c853c0138c02cc964a9e4324d1"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "src/recognizers/banking.js",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "9c2896cbeb0cbc22be5097a82220faab385e730c4e07df5ddf3390f4784bb306"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "src/recognizers/context.js",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "076ad67be88274f262f084d90cc1bcf1d7a900ef1b448f2d938007253c7bfc96"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "src/recognizers/unicode.js",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "8fa2fd1e2e1d246d54553fbabb89159ef0035435eb7017309a6c9fe309de44c4"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "src/requests.js",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "94d9760d0a8eb05c20c5440e9794aa645ae3052bb623a028587c9a5a887942b6"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "src/restoration.js",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "2166fa2f6c117daba3bab25b4892bda2c8b79a2a950f71ff46fba66a17f313cd"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "src/review.js",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "93818db31496a370cefe3e41bba4f890f4377ff8335db42e095c83dd1ddbcd04"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "src/risk.js",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "78823cc089585dec8f8cdf41077a019934c34f26f655c70465ae3c7aa0cb5e79"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "src/trust.js",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "bcb8e625ae11f8063398e10fbeae160381459abe1e010b2ed12685537c8e9569"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "src/ui",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "1a03df84a04024fc6d61791ea6535772cc5d1aa13f62c5a3af1e94a9268dba80"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "src/utility.js",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "fff6488d2b404efc4797b0392a3fc468a79ab79dfcd4f02ad51b5dd13ea2aaa8"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "src/vault.css",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "50e554eee922713825ed29cc4cbc5c4f36fb5fba2eb32e36a4c5a3e10468efb1"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "src/vault.html",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "0ed2bf3f832430586bbd06638ceb3f822f8feeb08fa998877e506efdcdfb4d64"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "src/vault.js",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "c659c73f2f1bd639bf8be4356eaa5f88cbdab221605fa00d81135b6bbc48a79f"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "guard/desktop/main.cjs",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "c9d152371cae60602b5f90ef2e005c3e24f9b5b49c53ae6ab14cfdacb6d8a591"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "guard/desktop/package.json",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "7bf021f63a7387a69fdbe473910585050dd0648613a5110ff953d4e3e5e0f159"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "guard/desktop/preload.cjs",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "45554248d8226b305ccac013195dcec6c0cf32eee13a4b15b5c018a9c28df249"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "guard/extension/manifest.json",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "634c98ea8a61cad51a6eb0ef3b19abb991bc33e3a2694bc1ced2a9241ee44ce3"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "guard/extension/protect.js",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "6ffa9b7a772511696bc75f641193afd50dc998c26e144dd8403a98bc5dbc9b92"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "guard/shared/common.js",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "7ca9ce96b3ba9c6c27eab1e64bc7ed5f37bfb56b9a5c9bdb1d14ee15fbb6769a"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "guard/shared/guard.css",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "a59b83e0678186480f83324f1a0ec8cbbbfe12ca2b45a51089bf02a2311c8c36"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "guard/shared/guard.html",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "2863d9dd74edb728cb8fe4182493ad84af39f2480cc6cee5b4460fa4e266b949"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "guard/shared/icon.png",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "ed7b0d8324f0ee0591337704d4e30a4d4d976f78c1f2b7750ca8384edf323aaa"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "guard/shared/window.js",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "110173889030b5d4215be64179ff49246cf2d2277373e4ff7a9918279dbb687e"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "gateway/bundle.cjs",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "76aa7e34d7a88d5340a8f03f302b1f2a7e0d0994adafb2c041a8dce2f6e9e0a9"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "gateway/demo.cjs",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "6aa2d21dbee31ab8d8cac82f64c00134dee9db75f837cc4b45d3889bb4a7c9e7"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "gateway/engine.cjs",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "4613fdfbd16edf83bde8543aed56e037e99f6dbfa6ef5d818bd02e37585a6457"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "gateway/example.cjs",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "08bc0e5c1126c842e4731db4bab27559322dc320f5df2fe2906b0da1ed18422e"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "gateway/openapi.yaml",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "e129624c60d89d5a3a5fa8a3b51dddb41ec5d478433d41b8b3ddee29d17365c9"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "gateway/README.md",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "ee65a2494a8f8337b3a4de97e6f7576743ae8e96b94ccfd9e3079e3fda71ecda"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "gateway/server.cjs",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "9c7a5415dc977d5117fdcbc9b0d209b92df4c03554395c58edc0f276d9abad9f"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "gateway/test.cjs",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "8a08188a525c17c49049d15dc72eed5b2a92c5a6c0be2823681c1a938715ca8e"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "models/neural-manifest.json",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "1661cff6e530316fbdfaf3dd7f43c6dea661b7b2c61e01fd5b04a1cd4fb0796f"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "vendor/pdfjs/LICENSE",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "vendor/pdfjs/pdf.min.mjs",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "3a88402882cfa3e7e72c2c9b5149f52f0f88baf1c5b62aa11a41abdbc2072440"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "vendor/pdfjs/pdf.worker.min.mjs",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "1e64c8240e54735ec5913b37acd5134747799cb8c6bb3777c70adbc01232d2aa"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "vendor/pdfjs/provenance.json",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "c3afba3d695057f824cc0af7b6eebee0c464bdf0060339066f901b5e998905f9"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "tools/model_infer.py",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "93ea3006e59a11d023059364660b5bb089b897061242d715bf4dc52cdb209b60"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "tools/model_provision.py",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "9ba68f968ab644332a3a4ae27339249bc9b9bd1d219e4657bc822928a9942a31"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "tools/model_train.cjs",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "fabd2c46f87fa35b0ceb3c707c70e7e44cd3c701b119c804d51062b63487f416"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "tools/offsets.py",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "7f95eb1d4185a0fcb98a8357d0ca8976f38eba6f56c78887c30ee84458ae32b2"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "tools/local_api.py",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "189e123cd695fb46474767ef20cc3fa4cf93d1295f4121d1fa7924e58ad935a6"
+        }
+      ]
+    },
+    {
+      "type": "machine-learning-model",
+      "name": "Davlan/distilbert-base-multilingual-cased-ner-hrl",
+      "version": "d421f57d5b1d36b375408588669e9340f9b11a89",
+      "scope": "optional",
+      "licenses": [
+        {
+          "license": {
+            "id": "AFL-3.0"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "c702d2d069b66236f57552155c90b50b0b89a7762190b423ded3910ef953ac29"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "numpy",
+      "scope": "optional",
+      "version": "2.5.5",
+      "purl": "pkg:pypi/numpy@2.5.5"
+    },
+    {
+      "type": "library",
+      "name": "playwright-core",
+      "version": "1.58.2",
+      "scope": "excluded",
+      "purl": "pkg:npm/playwright-core@1.58.2",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "satr:use",
+          "value": "test-only JS/resources; browser binaries omitted"
+        }
+      ]
+    },
+    {
+      "type": "framework",
+      "name": "electron",
+      "version": "45.7.0",
+      "scope": "optional",
+      "purl": "pkg:npm/electron@45.7.0",
+      "properties": [
+        {
+          "name": "satr:status",
+          "value": "declared upstream runtime; not installed or natively verified in this session; transitive inventory incomplete"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "pdfjs-dist",
+      "version": "6.5.438",
+      "purl": "pkg:npm/pdfjs-dist@6.5.438",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ]
+    }
+  ]
+}

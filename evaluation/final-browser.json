@@ -1,0 +1,24 @@
+{
+  "date": "2026-12-14",
+  "browser": "159.0.8154.58",
+  "scope": "Synthetic offline Workspace; Guard separately tested in isolated injected-page harness, not installed MV3 or native clipboard",
+  "checks": [
+    "Offline startup, library integrity boundary and no page exceptions",
+    "DOCX auxiliary parts, Unicode and combining marks",
+    "Malformed, active, traversal, expansion, DTD and tracked revisions fail closed",
+    "PDF extraction of French and Arabic synthetic text offline",
+    "PDF encrypted, blank and page limits have explicit failures",
+    "Intake extension, MIME, size, UTF-8, JSON ambiguity and cancellation",
+    "Hard worker deadline terminates a simulated hung parser",
+    "Consistent repeated pseudonyms and protected text alignment",
+    "Export format mutation revokes approval; TXT/JSON/DOCX contain only protected text",
+    "Bulk re-mask is reversible and both changes revoke consent",
+    "Aggregate report contains no source values or mappings",
+    "Final Lab import by type and language; consistent partitions required",
+    "AR/FR/EN import and utility controls, keyboard regions, mobile layout",
+    "Session isolation, no canary logs/storage/network and clear"
+  ],
+  "network_requests": 0,
+  "canary_logs": false,
+  "page_errors": []
+}

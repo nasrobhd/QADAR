@@ -1,0 +1,10 @@
+{
+  "checks": [
+    "Review gates a protected export and is consumed after download",
+    "Inspection opens folded corrections; edits revoke approval and undo remains available",
+    "Nexus reveals results only after computation and preserves progressive review and invalidation",
+    "Advanced provider failure keeps export blocked and its status visible; Lab remains accessible from More",
+    "Security details and Guard links remain reachable; no JavaScript errors"
+  ],
+  "errors": []
+}

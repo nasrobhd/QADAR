@@ -1,0 +1,1454 @@
+{
+  "schema": "satr-product-utility/1",
+  "date": "2026-12-14",
+  "scope": "Member B synthetic product checks; identical deterministic task extraction before/after; not LLM response quality or independent NER accuracy",
+  "method": "Exact field equality against handwritten expected values, excluding explicitly null reference fields. Loss=(original correct-protected correct)/scored fields. Over-masking=masked code units outside marked sensitive spans/non-sensitive code units.",
+  "provenance": {
+    "origin": "tools/utility_fixtures.cjs; authored synthetic development scenarios, no real records, no AI dataset modification or training",
+    "license": "Project verification fixtures; no third-party data",
+    "preprocessing": "None; task extractor normalizes Arabic digits and NFC; detector uses original UTF-16 offsets",
+    "fixture_sha256": "355f221a35be3e9771592388f5762b6bebd3197481965bcc3cac24ae8fa351f6",
+    "detector_sha256": "94ca48e9f51dc377a138314fa04448dc6225b226bc38ecfb5b56805a54fe2979"
+  },
+  "limitations": [
+    "Small development fixtures authored by the implementer, not a hidden independent holdout",
+    "Sensitive labels may be incomplete; character over-masking is diagnostic",
+    "Synthetic numeric identifiers are not asserted to be issued or checksum-valid",
+    "No real documents, online AI, model fitting or retraining",
+    "Task preservation cannot establish absence of identifying context"
+  ],
+  "runs": [
+    {
+      "mode": "rules",
+      "documents": 10,
+      "tasks": 20,
+      "quality": {
+        "total": 84,
+        "original": 84,
+        "protected": 84,
+        "original_score": 1,
+        "protected_score": 1,
+        "utility_loss": 0
+      },
+      "over_masking": {
+        "unit": "UTF-16 code units",
+        "non_sensitive": 1598,
+        "masked_non_sensitive": 0,
+        "rate": 0
+      },
+      "sensitive_coverage": {
+        "labelled_units": 290,
+        "masked_units": 186,
+        "labelled_mentions": 17,
+        "partially_or_fully_missed_mentions": 8
+      },
+      "per_task": {
+        "banking": {
+          "total": 30,
+          "original": 30,
+          "protected": 30
+        },
+        "understanding": {
+          "total": 30,
+          "original": 30,
+          "protected": 30
+        },
+        "financing": {
+          "total": 24,
+          "original": 24,
+          "protected": 24
+        }
+      },
+      "per_language": {
+        "fr": {
+          "total": 42,
+          "original": 42,
+          "protected": 42
+        },
+        "ar": {
+          "total": 33,
+          "original": 33,
+          "protected": 33
+        },
+        "mixed": {
+          "total": 9,
+          "original": 9,
+          "protected": 9
+        }
+      },
+      "coverage": [
+        {
+          "id": "complaint-fr-repeat",
+          "language": "fr",
+          "labelled_mentions": 3,
+          "missed_types": [
+            "PERSON",
+            "PERSON"
+          ],
+          "over_masked_units": 0
+        },
+        {
+          "id": "complaint-ar-repeat",
+          "language": "ar",
+          "labelled_mentions": 3,
+          "missed_types": [
+            "PERSON",
+            "PERSON"
+          ],
+          "over_masked_units": 0
+        },
+        {
+          "id": "complaint-fr-formatted",
+          "language": "fr",
+          "labelled_mentions": 2,
+          "missed_types": [],
+          "over_masked_units": 0
+        },
+        {
+          "id": "complaint-mixed-ambiguous",
+          "language": "mixed",
+          "labelled_mentions": 0,
+          "missed_types": [],
+          "over_masked_units": 0
+        },
+        {
+          "id": "financing-fr",
+          "language": "fr",
+          "labelled_mentions": 2,
+          "missed_types": [
+            "PERSON"
+          ],
+          "over_masked_units": 0
+        },
+        {
+          "id": "financing-ar",
+          "language": "ar",
+          "labelled_mentions": 2,
+          "missed_types": [
+            "PERSON"
+          ],
+          "over_masked_units": 0
+        },
+        {
+          "id": "financing-fr-spaces",
+          "language": "fr",
+          "labelled_mentions": 1,
+          "missed_types": [],
+          "over_masked_units": 0
+        },
+        {
+          "id": "financing-ar-ambiguous",
+          "language": "ar",
+          "labelled_mentions": 0,
+          "missed_types": [],
+          "over_masked_units": 0
+        },
+        {
+          "id": "understanding-fr-unicode",
+          "language": "fr",
+          "labelled_mentions": 2,
+          "missed_types": [
+            "PERSON"
+          ],
+          "over_masked_units": 0
+        },
+        {
+          "id": "understanding-ar-unicode",
+          "language": "ar",
+          "labelled_mentions": 2,
+          "missed_types": [
+            "PERSON"
+          ],
+          "over_masked_units": 0
+        }
+      ],
+      "rows": [
+        {
+          "id": "complaint-fr-repeat",
+          "language": "fr",
+          "task": "banking",
+          "total": 6,
+          "original_correct": 6,
+          "protected_correct": 6,
+          "quality_original": 1,
+          "quality_protected": 1,
+          "utility_loss": 0
+        },
+        {
+          "id": "complaint-fr-repeat",
+          "language": "fr",
+          "task": "understanding",
+          "total": 3,
+          "original_correct": 3,
+          "protected_correct": 3,
+          "quality_original": 1,
+          "quality_protected": 1,
+          "utility_loss": 0
+        },
+        {
+          "id": "complaint-ar-repeat",
+          "language": "ar",
+          "task": "banking",
+          "total": 6,
+          "original_correct": 6,
+          "protected_correct": 6,
+          "quality_original": 1,
+          "quality_protected": 1,
+          "utility_loss": 0
+        },
+        {
+          "id": "complaint-ar-repeat",
+          "language": "ar",
+          "task": "understanding",
+          "total": 3,
+          "original_correct": 3,
+          "protected_correct": 3,
+          "quality_original": 1,
+          "quality_protected": 1,
+          "utility_loss": 0
+        },
+        {
+          "id": "complaint-fr-formatted",
+          "language": "fr",
+          "task": "banking",
+          "total": 6,
+          "original_correct": 6,
+          "protected_correct": 6,
+          "quality_original": 1,
+          "quality_protected": 1,
+          "utility_loss": 0
+        },
+        {
+          "id": "complaint-fr-formatted",
+          "language": "fr",
+          "task": "understanding",
+          "total": 3,
+          "original_correct": 3,
+          "protected_correct": 3,
+          "quality_original": 1,
+          "quality_protected": 1,
+          "utility_loss": 0
+        },
+        {
+          "id": "complaint-mixed-ambiguous",
+          "language": "mixed",
+          "task": "banking",
+          "total": 6,
+          "original_correct": 6,
+          "protected_correct": 6,
+          "quality_original": 1,
+          "quality_protected": 1,
+          "utility_loss": 0
+        },
+        {
+          "id": "complaint-mixed-ambiguous",
+          "language": "mixed",
+          "task": "understanding",
+          "total": 3,
+          "original_correct": 3,
+          "protected_correct": 3,
+          "quality_original": 1,
+          "quality_protected": 1,
+          "utility_loss": 0
+        },
+        {
+          "id": "financing-fr",
+          "language": "fr",
+          "task": "financing",
+          "total": 6,
+          "original_correct": 6,
+          "protected_correct": 6,
+          "quality_original": 1,
+          "quality_protected": 1,
+          "utility_loss": 0
+        },
+        {
+          "id": "financing-fr",
+          "language": "fr",
+          "task": "understanding",
+          "total": 3,
+          "original_correct": 3,
+          "protected_correct": 3,
+          "quality_original": 1,
+          "quality_protected": 1,
+          "utility_loss": 0
+        },
+        {
+          "id": "financing-ar",
+          "language": "ar",
+          "task": "financing",
+          "total": 6,
+          "original_correct": 6,
+          "protected_correct": 6,
+          "quality_original": 1,
+          "quality_protected": 1,
+          "utility_loss": 0
+        },
+        {
+          "id": "financing-ar",
+          "language": "ar",
+          "task": "understanding",
+          "total": 3,
+          "original_correct": 3,
+          "protected_correct": 3,
+          "quality_original": 1,
+          "quality_protected": 1,
+          "utility_loss": 0
+        },
+        {
+          "id": "financing-fr-spaces",
+          "language": "fr",
+          "task": "financing",
+          "total": 6,
+          "original_correct": 6,
+          "protected_correct": 6,
+          "quality_original": 1,
+          "quality_protected": 1,
+          "utility_loss": 0
+        },
+        {
+          "id": "financing-fr-spaces",
+          "language": "fr",
+          "task": "understanding",
+          "total": 3,
+          "original_correct": 3,
+          "protected_correct": 3,
+          "quality_original": 1,
+          "quality_protected": 1,
+          "utility_loss": 0
+        },
+        {
+          "id": "financing-ar-ambiguous",
+          "language": "ar",
+          "task": "financing",
+          "total": 6,
+          "original_correct": 6,
+          "protected_correct": 6,
+          "quality_original": 1,
+          "quality_protected": 1,
+          "utility_loss": 0
+        },
+        {
+          "id": "financing-ar-ambiguous",
+          "language": "ar",
+          "task": "understanding",
+          "total": 3,
+          "original_correct": 3,
+          "protected_correct": 3,
+          "quality_original": 1,
+          "quality_protected": 1,
+          "utility_loss": 0
+        },
+        {
+          "id": "understanding-fr-unicode",
+          "language": "fr",
+          "task": "understanding",
+          "total": 3,
+          "original_correct": 3,
+          "protected_correct": 3,
+          "quality_original": 1,
+          "quality_protected": 1,
+          "utility_loss": 0
+        },
+        {
+          "id": "understanding-fr-unicode",
+          "language": "fr",
+          "task": "banking",
+          "total": 3,
+          "original_correct": 3,
+          "protected_correct": 3,
+          "quality_original": 1,
+          "quality_protected": 1,
+          "utility_loss": 0
+        },
+        {
+          "id": "understanding-ar-unicode",
+          "language": "ar",
+          "task": "understanding",
+          "total": 3,
+          "original_correct": 3,
+          "protected_correct": 3,
+          "quality_original": 1,
+          "quality_protected": 1,
+          "utility_loss": 0
+        },
+        {
+          "id": "understanding-ar-unicode",
+          "language": "ar",
+          "task": "banking",
+          "total": 3,
+          "original_correct": 3,
+          "protected_correct": 3,
+          "quality_original": 1,
+          "quality_protected": 1,
+          "utility_loss": 0
+        }
+      ]
+    },
+    {
+      "mode": "balanced",
+      "documents": 10,
+      "tasks": 20,
+      "quality": {
+        "total": 84,
+        "original": 84,
+        "protected": 84,
+        "original_score": 1,
+        "protected_score": 1,
+        "utility_loss": 0
+      },
+      "over_masking": {
+        "unit": "UTF-16 code units",
+        "non_sensitive": 1598,
+        "masked_non_sensitive": 0,
+        "rate": 0
+      },
+      "sensitive_coverage": {
+        "labelled_units": 290,
+        "masked_units": 276,
+        "labelled_mentions": 17,
+        "partially_or_fully_missed_mentions": 1
+      },
+      "per_task": {
+        "banking": {
+          "total": 30,
+          "original": 30,
+          "protected": 30
+        },
+        "understanding": {
+          "total": 30,
+          "original": 30,
+          "protected": 30
+        },
+        "financing": {
+          "total": 24,
+          "original": 24,
+          "protected": 24
+        }
+      },
+      "per_language": {
+        "fr": {
+          "total": 42,
+          "original": 42,
+          "protected": 42
+        },
+        "ar": {
+          "total": 33,
+          "original": 33,
+          "protected": 33
+        },
+        "mixed": {
+          "total": 9,
+          "original": 9,
+          "protected": 9
+        }
+      },
+      "coverage": [
+        {
+          "id": "complaint-fr-repeat",
+          "language": "fr",
+          "labelled_mentions": 3,
+          "missed_types": [],
+          "over_masked_units": 0
+        },
+        {
+          "id": "complaint-ar-repeat",
+          "language": "ar",
+          "labelled_mentions": 3,
+          "missed_types": [],
+          "over_masked_units": 0
+        },
+        {
+          "id": "complaint-fr-formatted",
+          "language": "fr",
+          "labelled_mentions": 2,
+          "missed_types": [],
+          "over_masked_units": 0
+        },
+        {
+          "id": "complaint-mixed-ambiguous",
+          "language": "mixed",
+          "labelled_mentions": 0,
+          "missed_types": [],
+          "over_masked_units": 0
+        },
+        {
+          "id": "financing-fr",
+          "language": "fr",
+          "labelled_mentions": 2,
+          "missed_types": [],
+          "over_masked_units": 0
+        },
+        {
+          "id": "financing-ar",
+          "language": "ar",
+          "labelled_mentions": 2,
+          "missed_types": [
+            "PERSON"
+          ],
+          "over_masked_units": 0
+        },
+        {
+          "id": "financing-fr-spaces",
+          "language": "fr",
+          "labelled_mentions": 1,
+          "missed_types": [],
+          "over_masked_units": 0
+        },
+        {
+          "id": "financing-ar-ambiguous",
+          "language": "ar",
+          "labelled_mentions": 0,
+          "missed_types": [],
+          "over_masked_units": 0
+        },
+        {
+          "id": "understanding-fr-unicode",
+          "language": "fr",
+          "labelled_mentions": 2,
+          "missed_types": [],
+          "over_masked_units": 0
+        },
+        {
+          "id": "understanding-ar-unicode",
+          "language": "ar",
+          "labelled_mentions": 2,
+          "missed_types": [],
+          "over_masked_units": 0
+        }
+      ],
+      "rows": [
+        {
+          "id": "complaint-fr-repeat",
+          "language": "fr",
+          "task": "banking",
+          "total": 6,
+          "original_correct": 6,
+          "protected_correct": 6,
+          "quality_original": 1,
+          "quality_protected": 1,
+          "utility_loss": 0
+        },
+        {
+          "id": "complaint-fr-repeat",
+          "language": "fr",
+          "task": "understanding",
+          "total": 3,
+          "original_correct": 3,
+          "protected_correct": 3,
+          "quality_original": 1,
+          "quality_protected": 1,
+          "utility_loss": 0
+        },
+        {
+          "id": "complaint-ar-repeat",
+          "language": "ar",
+          "task": "banking",
+          "total": 6,
+          "original_correct": 6,
+          "protected_correct": 6,
+          "quality_original": 1,
+          "quality_protected": 1,
+          "utility_loss": 0
+        },
+        {
+          "id": "complaint-ar-repeat",
+          "language": "ar",
+          "task": "understanding",
+          "total": 3,
+          "original_correct": 3,
+          "protected_correct": 3,
+          "quality_original": 1,
+          "quality_protected": 1,
+          "utility_loss": 0
+        },
+        {
+          "id": "complaint-fr-formatted",
+          "language": "fr",
+          "task": "banking",
+          "total": 6,
+          "original_correct": 6,
+          "protected_correct": 6,
+          "quality_original": 1,
+          "quality_protected": 1,
+          "utility_loss": 0
+        },
+        {
+          "id": "complaint-fr-formatted",
+          "language": "fr",
+          "task": "understanding",
+          "total": 3,
+          "original_correct": 3,
+          "protected_correct": 3,
+          "quality_original": 1,
+          "quality_protected": 1,
+          "utility_loss": 0
+        },
+        {
+          "id": "complaint-mixed-ambiguous",
+          "language": "mixed",
+          "task": "banking",
+          "total": 6,
+          "original_correct": 6,
+          "protected_correct": 6,
+          "quality_original": 1,
+          "quality_protected": 1,
+          "utility_loss": 0
+        },
+        {
+          "id": "complaint-mixed-ambiguous",
+          "language": "mixed",
+          "task": "understanding",
+          "total": 3,
+          "original_correct": 3,
+          "protected_correct": 3,
+          "quality_original": 1,
+          "quality_protected": 1,
+          "utility_loss": 0
+        },
+        {
+          "id": "financing-fr",
+          "language": "fr",
+          "task": "financing",
+          "total": 6,
+          "original_correct": 6,
+          "protected_correct": 6,
+          "quality_original": 1,
+          "quality_protected": 1,
+          "utility_loss": 0
+        },
+        {
+          "id": "financing-fr",
+          "language": "fr",
+          "task": "understanding",
+          "total": 3,
+          "original_correct": 3,
+          "protected_correct": 3,
+          "quality_original": 1,
+          "quality_protected": 1,
+          "utility_loss": 0
+        },
+        {
+          "id": "financing-ar",
+          "language": "ar",
+          "task": "financing",
+          "total": 6,
+          "original_correct": 6,
+          "protected_correct": 6,
+          "quality_original": 1,
+          "quality_protected": 1,
+          "utility_loss": 0
+        },
+        {
+          "id": "financing-ar",
+          "language": "ar",
+          "task": "understanding",
+          "total": 3,
+          "original_correct": 3,
+          "protected_correct": 3,
+          "quality_original": 1,
+          "quality_protected": 1,
+          "utility_loss": 0
+        },
+        {
+          "id": "financing-fr-spaces",
+          "language": "fr",
+          "task": "financing",
+          "total": 6,
+          "original_correct": 6,
+          "protected_correct": 6,
+          "quality_original": 1,
+          "quality_protected": 1,
+          "utility_loss": 0
+        },
+        {
+          "id": "financing-fr-spaces",
+          "language": "fr",
+          "task": "understanding",
+          "total": 3,
+          "original_correct": 3,
+          "protected_correct": 3,
+          "quality_original": 1,
+          "quality_protected": 1,
+          "utility_loss": 0
+        },
+        {
+          "id": "financing-ar-ambiguous",
+          "language": "ar",
+          "task": "financing",
+          "total": 6,
+          "original_correct": 6,
+          "protected_correct": 6,
+          "quality_original": 1,
+          "quality_protected": 1,
+          "utility_loss": 0
+        },
+        {
+          "id": "financing-ar-ambiguous",
+          "language": "ar",
+          "task": "understanding",
+          "total": 3,
+          "original_correct": 3,
+          "protected_correct": 3,
+          "quality_original": 1,
+          "quality_protected": 1,
+          "utility_loss": 0
+        },
+        {
+          "id": "understanding-fr-unicode",
+          "language": "fr",
+          "task": "understanding",
+          "total": 3,
+          "original_correct": 3,
+          "protected_correct": 3,
+          "quality_original": 1,
+          "quality_protected": 1,
+          "utility_loss": 0
+        },
+        {
+          "id": "understanding-fr-unicode",
+          "language": "fr",
+          "task": "banking",
+          "total": 3,
+          "original_correct": 3,
+          "protected_correct": 3,
+          "quality_original": 1,
+          "quality_protected": 1,
+          "utility_loss": 0
+        },
+        {
+          "id": "understanding-ar-unicode",
+          "language": "ar",
+          "task": "understanding",
+          "total": 3,
+          "original_correct": 3,
+          "protected_correct": 3,
+          "quality_original": 1,
+          "quality_protected": 1,
+          "utility_loss": 0
+        },
+        {
+          "id": "understanding-ar-unicode",
+          "language": "ar",
+          "task": "banking",
+          "total": 3,
+          "original_correct": 3,
+          "protected_correct": 3,
+          "quality_original": 1,
+          "quality_protected": 1,
+          "utility_loss": 0
+        }
+      ]
+    },
+    {
+      "mode": "strict",
+      "documents": 10,
+      "tasks": 20,
+      "quality": {
+        "total": 84,
+        "original": 84,
+        "protected": 54,
+        "original_score": 1,
+        "protected_score": 0.6428571428571429,
+        "utility_loss": 0.35714285714285715
+      },
+      "over_masking": {
+        "unit": "UTF-16 code units",
+        "non_sensitive": 1598,
+        "masked_non_sensitive": 166,
+        "rate": 0.10387984981226533
+      },
+      "sensitive_coverage": {
+        "labelled_units": 290,
+        "masked_units": 276,
+        "labelled_mentions": 17,
+        "partially_or_fully_missed_mentions": 1
+      },
+      "per_task": {
+        "banking": {
+          "total": 30,
+          "original": 30,
+          "protected": 20
+        },
+        "understanding": {
+          "total": 30,
+          "original": 30,
+          "protected": 30
+        },
+        "financing": {
+          "total": 24,
+          "original": 24,
+          "protected": 4
+        }
+      },
+      "per_language": {
+        "fr": {
+          "total": 42,
+          "original": 42,
+          "protected": 27
+        },
+        "ar": {
+          "total": 33,
+          "original": 33,
+          "protected": 20
+        },
+        "mixed": {
+          "total": 9,
+          "original": 9,
+          "protected": 7
+        }
+      },
+      "coverage": [
+        {
+          "id": "complaint-fr-repeat",
+          "language": "fr",
+          "labelled_mentions": 3,
+          "missed_types": [],
+          "over_masked_units": 16
+        },
+        {
+          "id": "complaint-ar-repeat",
+          "language": "ar",
+          "labelled_mentions": 3,
+          "missed_types": [],
+          "over_masked_units": 16
+        },
+        {
+          "id": "complaint-fr-formatted",
+          "language": "fr",
+          "labelled_mentions": 2,
+          "missed_types": [],
+          "over_masked_units": 15
+        },
+        {
+          "id": "complaint-mixed-ambiguous",
+          "language": "mixed",
+          "labelled_mentions": 0,
+          "missed_types": [],
+          "over_masked_units": 16
+        },
+        {
+          "id": "financing-fr",
+          "language": "fr",
+          "labelled_mentions": 2,
+          "missed_types": [],
+          "over_masked_units": 24
+        },
+        {
+          "id": "financing-ar",
+          "language": "ar",
+          "labelled_mentions": 2,
+          "missed_types": [
+            "PERSON"
+          ],
+          "over_masked_units": 24
+        },
+        {
+          "id": "financing-fr-spaces",
+          "language": "fr",
+          "labelled_mentions": 1,
+          "missed_types": [],
+          "over_masked_units": 25
+        },
+        {
+          "id": "financing-ar-ambiguous",
+          "language": "ar",
+          "labelled_mentions": 0,
+          "missed_types": [],
+          "over_masked_units": 22
+        },
+        {
+          "id": "understanding-fr-unicode",
+          "language": "fr",
+          "labelled_mentions": 2,
+          "missed_types": [],
+          "over_masked_units": 4
+        },
+        {
+          "id": "understanding-ar-unicode",
+          "language": "ar",
+          "labelled_mentions": 2,
+          "missed_types": [],
+          "over_masked_units": 4
+        }
+      ],
+      "rows": [
+        {
+          "id": "complaint-fr-repeat",
+          "language": "fr",
+          "task": "banking",
+          "total": 6,
+          "original_correct": 6,
+          "protected_correct": 4,
+          "quality_original": 1,
+          "quality_protected": 0.6666666666666666,
+          "utility_loss": 0.3333333333333333
+        },
+        {
+          "id": "complaint-fr-repeat",
+          "language": "fr",
+          "task": "understanding",
+          "total": 3,
+          "original_correct": 3,
+          "protected_correct": 3,
+          "quality_original": 1,
+          "quality_protected": 1,
+          "utility_loss": 0
+        },
+        {
+          "id": "complaint-ar-repeat",
+          "language": "ar",
+          "task": "banking",
+          "total": 6,
+          "original_correct": 6,
+          "protected_correct": 4,
+          "quality_original": 1,
+          "quality_protected": 0.6666666666666666,
+          "utility_loss": 0.3333333333333333
+        },
+        {
+          "id": "complaint-ar-repeat",
+          "language": "ar",
+          "task": "understanding",
+          "total": 3,
+          "original_correct": 3,
+          "protected_correct": 3,
+          "quality_original": 1,
+          "quality_protected": 1,
+          "utility_loss": 0
+        },
+        {
+          "id": "complaint-fr-formatted",
+          "language": "fr",
+          "task": "banking",
+          "total": 6,
+          "original_correct": 6,
+          "protected_correct": 4,
+          "quality_original": 1,
+          "quality_protected": 0.6666666666666666,
+          "utility_loss": 0.3333333333333333
+        },
+        {
+          "id": "complaint-fr-formatted",
+          "language": "fr",
+          "task": "understanding",
+          "total": 3,
+          "original_correct": 3,
+          "protected_correct": 3,
+          "quality_original": 1,
+          "quality_protected": 1,
+          "utility_loss": 0
+        },
+        {
+          "id": "complaint-mixed-ambiguous",
+          "language": "mixed",
+          "task": "banking",
+          "total": 6,
+          "original_correct": 6,
+          "protected_correct": 4,
+          "quality_original": 1,
+          "quality_protected": 0.6666666666666666,
+          "utility_loss": 0.3333333333333333
+        },
+        {
+          "id": "complaint-mixed-ambiguous",
+          "language": "mixed",
+          "task": "understanding",
+          "total": 3,
+          "original_correct": 3,
+          "protected_correct": 3,
+          "quality_original": 1,
+          "quality_protected": 1,
+          "utility_loss": 0
+        },
+        {
+          "id": "financing-fr",
+          "language": "fr",
+          "task": "financing",
+          "total": 6,
+          "original_correct": 6,
+          "protected_correct": 1,
+          "quality_original": 1,
+          "quality_protected": 0.16666666666666666,
+          "utility_loss": 0.8333333333333334
+        },
+        {
+          "id": "financing-fr",
+          "language": "fr",
+          "task": "understanding",
+          "total": 3,
+          "original_correct": 3,
+          "protected_correct": 3,
+          "quality_original": 1,
+          "quality_protected": 1,
+          "utility_loss": 0
+        },
+        {
+          "id": "financing-ar",
+          "language": "ar",
+          "task": "financing",
+          "total": 6,
+          "original_correct": 6,
+          "protected_correct": 1,
+          "quality_original": 1,
+          "quality_protected": 0.16666666666666666,
+          "utility_loss": 0.8333333333333334
+        },
+        {
+          "id": "financing-ar",
+          "language": "ar",
+          "task": "understanding",
+          "total": 3,
+          "original_correct": 3,
+          "protected_correct": 3,
+          "quality_original": 1,
+          "quality_protected": 1,
+          "utility_loss": 0
+        },
+        {
+          "id": "financing-fr-spaces",
+          "language": "fr",
+          "task": "financing",
+          "total": 6,
+          "original_correct": 6,
+          "protected_correct": 1,
+          "quality_original": 1,
+          "quality_protected": 0.16666666666666666,
+          "utility_loss": 0.8333333333333334
+        },
+        {
+          "id": "financing-fr-spaces",
+          "language": "fr",
+          "task": "understanding",
+          "total": 3,
+          "original_correct": 3,
+          "protected_correct": 3,
+          "quality_original": 1,
+          "quality_protected": 1,
+          "utility_loss": 0
+        },
+        {
+          "id": "financing-ar-ambiguous",
+          "language": "ar",
+          "task": "financing",
+          "total": 6,
+          "original_correct": 6,
+          "protected_correct": 1,
+          "quality_original": 1,
+          "quality_protected": 0.16666666666666666,
+          "utility_loss": 0.8333333333333334
+        },
+        {
+          "id": "financing-ar-ambiguous",
+          "language": "ar",
+          "task": "understanding",
+          "total": 3,
+          "original_correct": 3,
+          "protected_correct": 3,
+          "quality_original": 1,
+          "quality_protected": 1,
+          "utility_loss": 0
+        },
+        {
+          "id": "understanding-fr-unicode",
+          "language": "fr",
+          "task": "understanding",
+          "total": 3,
+          "original_correct": 3,
+          "protected_correct": 3,
+          "quality_original": 1,
+          "quality_protected": 1,
+          "utility_loss": 0
+        },
+        {
+          "id": "understanding-fr-unicode",
+          "language": "fr",
+          "task": "banking",
+          "total": 3,
+          "original_correct": 3,
+          "protected_correct": 2,
+          "quality_original": 1,
+          "quality_protected": 0.6666666666666666,
+          "utility_loss": 0.3333333333333333
+        },
+        {
+          "id": "understanding-ar-unicode",
+          "language": "ar",
+          "task": "understanding",
+          "total": 3,
+          "original_correct": 3,
+          "protected_correct": 3,
+          "quality_original": 1,
+          "quality_protected": 1,
+          "utility_loss": 0
+        },
+        {
+          "id": "understanding-ar-unicode",
+          "language": "ar",
+          "task": "banking",
+          "total": 3,
+          "original_correct": 3,
+          "protected_correct": 2,
+          "quality_original": 1,
+          "quality_protected": 0.6666666666666666,
+          "utility_loss": 0.3333333333333333
+        }
+      ]
+    },
+    {
+      "mode": "advanced",
+      "documents": 10,
+      "tasks": 20,
+      "quality": {
+        "total": 84,
+        "original": 84,
+        "protected": 84,
+        "original_score": 1,
+        "protected_score": 1,
+        "utility_loss": 0
+      },
+      "over_masking": {
+        "unit": "UTF-16 code units",
+        "non_sensitive": 1598,
+        "masked_non_sensitive": 18,
+        "rate": 0.011264080100125156
+      },
+      "sensitive_coverage": {
+        "labelled_units": 290,
+        "masked_units": 276,
+        "labelled_mentions": 17,
+        "partially_or_fully_missed_mentions": 1
+      },
+      "per_task": {
+        "banking": {
+          "total": 30,
+          "original": 30,
+          "protected": 30
+        },
+        "understanding": {
+          "total": 30,
+          "original": 30,
+          "protected": 30
+        },
+        "financing": {
+          "total": 24,
+          "original": 24,
+          "protected": 24
+        }
+      },
+      "per_language": {
+        "fr": {
+          "total": 42,
+          "original": 42,
+          "protected": 42
+        },
+        "ar": {
+          "total": 33,
+          "original": 33,
+          "protected": 33
+        },
+        "mixed": {
+          "total": 9,
+          "original": 9,
+          "protected": 9
+        }
+      },
+      "coverage": [
+        {
+          "id": "complaint-fr-repeat",
+          "language": "fr",
+          "labelled_mentions": 3,
+          "missed_types": [],
+          "over_masked_units": 0
+        },
+        {
+          "id": "complaint-ar-repeat",
+          "language": "ar",
+          "labelled_mentions": 3,
+          "missed_types": [],
+          "over_masked_units": 0
+        },
+        {
+          "id": "complaint-fr-formatted",
+          "language": "fr",
+          "labelled_mentions": 2,
+          "missed_types": [],
+          "over_masked_units": 0
+        },
+        {
+          "id": "complaint-mixed-ambiguous",
+          "language": "mixed",
+          "labelled_mentions": 0,
+          "missed_types": [],
+          "over_masked_units": 17
+        },
+        {
+          "id": "financing-fr",
+          "language": "fr",
+          "labelled_mentions": 2,
+          "missed_types": [],
+          "over_masked_units": 0
+        },
+        {
+          "id": "financing-ar",
+          "language": "ar",
+          "labelled_mentions": 2,
+          "missed_types": [
+            "PERSON"
+          ],
+          "over_masked_units": 0
+        },
+        {
+          "id": "financing-fr-spaces",
+          "language": "fr",
+          "labelled_mentions": 1,
+          "missed_types": [],
+          "over_masked_units": 1
+        },
+        {
+          "id": "financing-ar-ambiguous",
+          "language": "ar",
+          "labelled_mentions": 0,
+          "missed_types": [],
+          "over_masked_units": 0
+        },
+        {
+          "id": "understanding-fr-unicode",
+          "language": "fr",
+          "labelled_mentions": 2,
+          "missed_types": [],
+          "over_masked_units": 0
+        },
+        {
+          "id": "understanding-ar-unicode",
+          "language": "ar",
+          "labelled_mentions": 2,
+          "missed_types": [],
+          "over_masked_units": 0
+        }
+      ],
+      "rows": [
+        {
+          "id": "complaint-fr-repeat",
+          "language": "fr",
+          "task": "banking",
+          "total": 6,
+          "original_correct": 6,
+          "protected_correct": 6,
+          "quality_original": 1,
+          "quality_protected": 1,
+          "utility_loss": 0
+        },
+        {
+          "id": "complaint-fr-repeat",
+          "language": "fr",
+          "task": "understanding",
+          "total": 3,
+          "original_correct": 3,
+          "protected_correct": 3,
+          "quality_original": 1,
+          "quality_protected": 1,
+          "utility_loss": 0
+        },
+        {
+          "id": "complaint-ar-repeat",
+          "language": "ar",
+          "task": "banking",
+          "total": 6,
+          "original_correct": 6,
+          "protected_correct": 6,
+          "quality_original": 1,
+          "quality_protected": 1,
+          "utility_loss": 0
+        },
+        {
+          "id": "complaint-ar-repeat",
+          "language": "ar",
+          "task": "understanding",
+          "total": 3,
+          "original_correct": 3,
+          "protected_correct": 3,
+          "quality_original": 1,
+          "quality_protected": 1,
+          "utility_loss": 0
+        },
+        {
+          "id": "complaint-fr-formatted",
+          "language": "fr",
+          "task": "banking",
+          "total": 6,
+          "original_correct": 6,
+          "protected_correct": 6,
+          "quality_original": 1,
+          "quality_protected": 1,
+          "utility_loss": 0
+        },
+        {
+          "id": "complaint-fr-formatted",
+          "language": "fr",
+          "task": "understanding",
+          "total": 3,
+          "original_correct": 3,
+          "protected_correct": 3,
+          "quality_original": 1,
+          "quality_protected": 1,
+          "utility_loss": 0
+        },
+        {
+          "id": "complaint-mixed-ambiguous",
+          "language": "mixed",
+          "task": "banking",
+          "total": 6,
+          "original_correct": 6,
+          "protected_correct": 6,
+          "quality_original": 1,
+          "quality_protected": 1,
+          "utility_loss": 0
+        },
+        {
+          "id": "complaint-mixed-ambiguous",
+          "language": "mixed",
+          "task": "understanding",
+          "total": 3,
+          "original_correct": 3,
+          "protected_correct": 3,
+          "quality_original": 1,
+          "quality_protected": 1,
+          "utility_loss": 0
+        },
+        {
+          "id": "financing-fr",
+          "language": "fr",
+          "task": "financing",
+          "total": 6,
+          "original_correct": 6,
+          "protected_correct": 6,
+          "quality_original": 1,
+          "quality_protected": 1,
+          "utility_loss": 0
+        },
+        {
+          "id": "financing-fr",
+          "language": "fr",
+          "task": "understanding",
+          "total": 3,
+          "original_correct": 3,
+          "protected_correct": 3,
+          "quality_original": 1,
+          "quality_protected": 1,
+          "utility_loss": 0
+        },
+        {
+          "id": "financing-ar",
+          "language": "ar",
+          "task": "financing",
+          "total": 6,
+          "original_correct": 6,
+          "protected_correct": 6,
+          "quality_original": 1,
+          "quality_protected": 1,
+          "utility_loss": 0
+        },
+        {
+          "id": "financing-ar",
+          "language": "ar",
+          "task": "understanding",
+          "total": 3,
+          "original_correct": 3,
+          "protected_correct": 3,
+          "quality_original": 1,
+          "quality_protected": 1,
+          "utility_loss": 0
+        },
+        {
+          "id": "financing-fr-spaces",
+          "language": "fr",
+          "task": "financing",
+          "total": 6,
+          "original_correct": 6,
+          "protected_correct": 6,
+          "quality_original": 1,
+          "quality_protected": 1,
+          "utility_loss": 0
+        },
+        {
+          "id": "financing-fr-spaces",
+          "language": "fr",
+          "task": "understanding",
+          "total": 3,
+          "original_correct": 3,
+          "protected_correct": 3,
+          "quality_original": 1,
+          "quality_protected": 1,
+          "utility_loss": 0
+        },
+        {
+          "id": "financing-ar-ambiguous",
+          "language": "ar",
+          "task": "financing",
+          "total": 6,
+          "original_correct": 6,
+          "protected_correct": 6,
+          "quality_original": 1,
+          "quality_protected": 1,
+          "utility_loss": 0
+        },
+        {
+          "id": "financing-ar-ambiguous",
+          "language": "ar",
+          "task": "understanding",
+          "total": 3,
+          "original_correct": 3,
+          "protected_correct": 3,
+          "quality_original": 1,
+          "quality_protected": 1,
+          "utility_loss": 0
+        },
+        {
+          "id": "understanding-fr-unicode",
+          "language": "fr",
+          "task": "understanding",
+          "total": 3,
+          "original_correct": 3,
+          "protected_correct": 3,
+          "quality_original": 1,
+          "quality_protected": 1,
+          "utility_loss": 0
+        },
+        {
+          "id": "understanding-fr-unicode",
+          "language": "fr",
+          "task": "banking",
+          "total": 3,
+          "original_correct": 3,
+          "protected_correct": 3,
+          "quality_original": 1,
+          "quality_protected": 1,
+          "utility_loss": 0
+        },
+        {
+          "id": "understanding-ar-unicode",
+          "language": "ar",
+          "task": "understanding",
+          "total": 3,
+          "original_correct": 3,
+          "protected_correct": 3,
+          "quality_original": 1,
+          "quality_protected": 1,
+          "utility_loss": 0
+        },
+        {
+          "id": "understanding-ar-unicode",
+          "language": "ar",
+          "task": "banking",
+          "total": 3,
+          "original_correct": 3,
+          "protected_correct": 3,
+          "quality_original": 1,
+          "quality_protected": 1,
+          "utility_loss": 0
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "scope": "QADR visual identity, offline app and Guard UI; no native clipboard or live-site installation",
+  "checks": [
+    "QADR title, warm ivory reading surface and supplied Q mark; live detector still renders",
+    "Optional controls start folded; findings and consent stay visible; mark inspection opens and focuses corrections; menu supports Escape",
+    "45 page/language/width combinations: no page overflow; RTL and source preservation",
+    "Local fonts, no persistence, reduced-motion preference honored",
+    "Six landing layouts and real Nexus deep link preserve selected language",
+    "Built Guard has QADR mark, Arabic copy and responsive layout",
+    "Zero external requests or JavaScript exceptions"
+  ],
+  "layouts": 52,
+  "errors": [],
+  "externalRequests": []
+}

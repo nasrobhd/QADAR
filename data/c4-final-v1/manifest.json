@@ -1,0 +1,34 @@
+{
+  "version": "c4-final-v1",
+  "created": "2026-12-14",
+  "documents": 108,
+  "families": 36,
+  "languages": {
+    "fr": 36,
+    "ar": 36,
+    "mixed": 36
+  },
+  "entity_counts": {
+    "PERSON": 108,
+    "ACCOUNT": 18,
+    "PHONE": 18,
+    "EMAIL": 27,
+    "CARD": 18,
+    "DOB": 18,
+    "ADDRESS": 27,
+    "NIN": 18,
+    "CCP": 9,
+    "RIP": 9,
+    "NIF": 18,
+    "RIB": 18
+  },
+  "sha256": "843393c15d0c8f1906acfc49f4e9555e36906ead353a210f29edc44f02c29b66",
+  "annotation": "AI-authored explicit template slots, no independent human validation",
+  "license": "Project-created fictional fixtures, evaluation use; no external corpus copied",
+  "limitations": [
+    "36 templates with three related variants each; 108 rows are not 108 independent observations.",
+    "Synthetic sentinel numbers are deliberately invalid or non-issued-looking; no assertion that random valid identifiers cannot belong to a person.",
+    "No population-level generalization or confidence interval.",
+    "Final set authored after development examples and frozen before final scoring."
+  ]
+}

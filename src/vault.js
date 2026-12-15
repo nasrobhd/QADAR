@@ -7,6 +7,7 @@ function unhex(s,n){
 const random=n=>crypto.getRandomValues(new Uint8Array(n))
 async function sha(s){return hex(await crypto.subtle.digest('SHA-256',utf.encode(s)))}
 async function key(pass,salt){
+ if(typeof pass!=='string'||pass.length>2048)throw Error()
  const base=await crypto.subtle.importKey('raw',utf.encode(pass),'PBKDF2',false,['deriveKey'])
  return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:600000,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])
 }
@@ -25,6 +26,7 @@ async function validate({text,blocks},trusted){
  if(typeof text!=='string'||!text||text.length>150000||!Array.isArray(blocks)||!blocks.length||blocks.length>128)throw Error()
  let prev=genesis
  for(let [i,b] of blocks.entries()){
+  if(!b||Object.keys(b).sort().join(',')!=='commit,hash,nonce,prev,salt')throw Error()
   unhex(b.salt,16);unhex(b.commit,32)
   if(b.prev!==prev||!Number.isSafeInteger(b.nonce)||b.nonce<0||b.nonce>=100000||b.hash!==await digest(i,prev,b.salt,b.commit,b.nonce)||!b.hash.startsWith('00'))throw Error()
   prev=b.hash
@@ -40,10 +42,12 @@ async function pack(text,blocks,pass){
  return ['SATR2',hex(salt),hex(iv),hex(data)].join('.')
 }
 async function unpack(s,pass,trusted){
+ if(typeof s!=='string'||s.length>1600000||typeof pass!=='string'||pass.length>2048)throw Error()
  const parts=s.split('.')
  if(parts.length!==4||parts[0]!=='SATR2')throw Error()
  let decoded=await crypto.subtle.decrypt(params(unhex(parts[2],12)),await key(pass,unhex(parts[1],16)),unhex(parts[3]))
  const payload=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(decoded))
+ if(!payload||Object.keys(payload).sort().join(',')!=='blocks,text')throw Error()
  await validate(payload,trusted)
  return payload
 }
@@ -65,6 +69,7 @@ function cleanVault(){
  showChain(chain);feedback(chain.length?'Current session chain':'Seal a document to create the first block.')
 }
 function forget(){
+ document.dispatchEvent(new Event('satr-session-cleared'))
  chain=[];cleanVault();dialog.close();input.value='';$('file').value='';sample.value='custom';loadDoc('');page(false)
 }
 let deadline=0
@@ -78,14 +83,14 @@ for(let id of ['packet','trusted','unlockKey'])$(id).oninput=()=>{hidePlain();$(
 $('security').onclick=()=>{
  page(false);$('workspace').hidden=true;$('vault').hidden=false
  $('ws').classList.remove('active');$('security').classList.add('active')
- $('preview').textContent=result.out||'No text loaded. Open a document in Workspace first.'
- $('seal').disabled=!raw
+ $('preview').textContent=allowLocalExport?result.out:'Review the banking policy and document in Workspace first.'
+ $('seal').disabled=!allowLocalExport
 }
 $('back').onclick=()=>page(false)
 $('saveHead').onclick=()=>download($('headHash').textContent,'satr-block-hash.txt')
 $('seal').onclick=async()=>{
  const pass=$('keyA').value,rev=revision,text=result.out
- if(!text||!$('reviewed').checked)return notifyAt('sealStatus','Review the text and check the box first.',true)
+ if(!allowLocalExport||!text||!$('reviewed').checked)return notifyAt('sealStatus','Review the text and check the box first.',true)
  if(pass.trim().length<14||pass!==$('keyB').value)return notifyAt('sealStatus','Enter matching passphrases of at least 14 characters.',true)
  if(chain.length>=128)return notifyAt('sealStatus','Session full. Save the hash and clear the workspace.',true)
  $('keyA').value=$('keyB').value='';$('seal').disabled=$('verify').disabled=true
@@ -93,11 +98,11 @@ $('seal').onclick=async()=>{
  try{
   const next=[...chain,await mine(text,chain,rev)]
   const file=await pack(text,next,pass)
-  if(rev!==revision)return
+  if(rev!==revision||!allowLocalExport||text!==result.out)return
   download(file,'protected-'+next.length+'.satr');chain=next;showChain(chain)
   $('reviewed').checked=false;notifyAt('sealStatus','Encrypted file created. Save the block hash below separately.')
  }catch{if(rev===revision)notifyAt('sealStatus','Encryption failed. Use a current browser on HTTPS.',true)}
- finally{if(rev===revision)$('seal').disabled=$('verify').disabled=false}
+ finally{if(rev===revision){$('verify').disabled=false;$('seal').disabled=!allowLocalExport}}
 }
 $('verify').onclick=async()=>{
  hidePlain()
@@ -111,7 +116,7 @@ $('verify').onclick=async()=>{
   showChain(data.blocks);$('opened').textContent=data.text;$('opened').hidden=$('hideText').hidden=false
   notifyAt('verifyStatus','File authenticated. All '+data.blocks.length+' block(s) verified. '+(trusted?'Trusted hash matched.':'No independent hash supplied.'))
  }catch{if(rev===revision)notifyAt('verifyStatus','Verification failed. Check the file, passphrase and trusted hash.',true)}
- finally{if(rev===revision){$('verify').disabled=false;$('seal').disabled=!raw}}
+ finally{if(rev===revision){$('verify').disabled=false;$('seal').disabled=!allowLocalExport}}
 }
 $('quality').onclick=async()=>{
  const button=$('quality'),out=$('qualityResult'),rows=[]

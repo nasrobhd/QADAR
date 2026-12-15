@@ -1,0 +1,141 @@
+openapi: 3.1.0
+info:
+  title: SATR local integration API
+  version: 1.0.0
+servers:
+  - url: http://127.0.0.1:8787
+security:
+  - sessionBearer: []
+components:
+  securitySchemes:
+    sessionBearer: {type: http, scheme: bearer}
+    restorePrivilege: {type: apiKey, in: header, name: X-SATR-Restore-Key}
+  schemas:
+    Document:
+      type: object
+      additionalProperties: false
+      required: [text]
+      properties:
+        text: {type: string, minLength: 1, maxLength: 12000, description: Limit measured in UTF-16 code units}
+    Context:
+      type: object
+      additionalProperties: false
+      required: [pack, role, destination]
+      properties:
+        pack: {type: string, description: Select from GET /v1/policies}
+        role: {enum: [analyst, reviewer]}
+        destination: {enum: [local_review, external_ai, local_model]}
+    Protect:
+      type: object
+      additionalProperties: false
+      required: [text, context]
+      properties:
+        text: {type: string, minLength: 1, maxLength: 12000}
+        context: {$ref: '#/components/schemas/Context'}
+        restoreSession: {type: boolean, default: false, description: True additionally requires X-SATR-Restore-Key}
+    Handle: {type: string, pattern: '^[a-f0-9]{48}$'}
+    Restore:
+      type: object
+      additionalProperties: false
+      required: [text, session, approved]
+      properties:
+        text: {type: string, minLength: 1, maxLength: 64000}
+        session: {$ref: '#/components/schemas/Handle'}
+        approved: {const: true}
+    Clear:
+      type: object
+      additionalProperties: false
+      required: [session]
+      properties: {session: {$ref: '#/components/schemas/Handle'}}
+    Decision:
+      type: object
+      required: [status, reason]
+      properties:
+        status: {enum: [ALLOW, REQUIRE_REVIEW, BLOCK, ROUTE_LOCAL]}
+        reason: {type: string}
+        text: {type: string}
+        session: {$ref: '#/components/schemas/Handle'}
+        expiresAt: {type: integer, description: Unix epoch milliseconds}
+    Entity:
+      type: object
+      required: [type, start, end]
+      properties:
+        type: {type: string}
+        start: {type: integer, minimum: 0}
+        end: {type: integer, minimum: 1}
+        confidence: {type: number}
+        sources: {type: array, items: {type: string}}
+        sensitivity: {type: string}
+        reasons: {type: array, items: {type: string}}
+  responses:
+    Error:
+      description: Content-free error code with per-request ID
+      content:
+        application/json:
+          schema: {type: object, required: [error, requestId], properties: {error: {type: string}, requestId: {type: string, format: uuid}}}
+  requestBodies:
+    Document:
+      required: true
+      content: {application/json: {schema: {$ref: '#/components/schemas/Document'}}}
+paths:
+  /health:
+    get:
+      operationId: health
+      responses:
+        '200': {description: Process liveness, content: {application/json: {schema: {type: object, properties: {status: {const: up}}}}}}
+        default: {$ref: '#/components/responses/Error'}
+  /v1/capabilities:
+    get:
+      operationId: capabilities
+      responses:
+        '200': {description: Local session capabilities, content: {application/json: {schema: {type: object, properties: {version: {type: integer}, offsetUnit: {const: utf16}, textLimit: {type: integer}, pretrainedConfigured: {type: boolean}, restoration: {type: boolean}, forwarding: {const: false}}}}}}
+        default: {$ref: '#/components/responses/Error'}
+  /v1/entity-types:
+    get:
+      operationId: entityTypes
+      responses:
+        '200': {description: Entity inventory, content: {application/json: {schema: {type: object, properties: {entityTypes: {type: array, items: {type: string}}}}}}}
+        default: {$ref: '#/components/responses/Error'}
+  /v1/policies:
+    get:
+      operationId: policies
+      responses:
+        '200': {description: Demonstration policy inventory, content: {application/json: {schema: {type: object, properties: {policies: {type: array, items: {type: string}}}}}}}
+        default: {$ref: '#/components/responses/Error'}
+  /v1/detect:
+    post:
+      operationId: detect
+      requestBody: {$ref: '#/components/requestBodies/Document'}
+      responses:
+        '200': {description: Original UTF-16 span offsets, content: {application/json: {schema: {type: object, properties: {offsetUnit: {const: utf16}, entities: {type: array, items: {$ref: '#/components/schemas/Entity'}}}}}}}
+        default: {$ref: '#/components/responses/Error'}
+  /v1/assess-risk:
+    post:
+      operationId: assessRisk
+      requestBody: {$ref: '#/components/requestBodies/Document'}
+      responses:
+        '200': {description: Document and task context, content: {application/json: {schema: {type: object, properties: {documentType: {type: string}, task: {type: string}, languages: {type: array, items: {type: string}}, risk: {type: string}, contextualRisk: {type: object, properties: {level: {type: string}, indicators: {type: array, items: {type: string}}, recommendations: {type: array, items: {type: string}}}}}}}}}
+        default: {$ref: '#/components/responses/Error'}
+  /v1/protect:
+    post:
+      operationId: protect
+      requestBody: {required: true, content: {application/json: {schema: {$ref: '#/components/schemas/Protect'}}}}
+      responses:
+        '200': {description: Local policy decision and review preview, content: {application/json: {schema: {$ref: '#/components/schemas/Decision'}}}}
+        default: {$ref: '#/components/responses/Error'}
+  /v1/restore:
+    post:
+      operationId: restore
+      security: [{sessionBearer: [], restorePrivilege: []}]
+      requestBody: {required: true, content: {application/json: {schema: {$ref: '#/components/schemas/Restore'}}}}
+      responses:
+        '200': {description: Sensitive local response, content: {application/json: {schema: {type: object, properties: {text: {type: string}, sensitive: {const: true}}}}}}
+        default: {$ref: '#/components/responses/Error'}
+  /v1/clear:
+    post:
+      operationId: clearSession
+      security: [{sessionBearer: [], restorePrivilege: []}]
+      requestBody: {required: true, content: {application/json: {schema: {$ref: '#/components/schemas/Clear'}}}}
+      responses:
+        '200': {description: Mapping cleared, content: {application/json: {schema: {type: object, properties: {cleared: {const: true}}}}}}
+        default: {$ref: '#/components/responses/Error'}

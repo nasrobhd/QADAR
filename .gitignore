@@ -1,0 +1,20 @@
+guard/dist/
+.tools/
+node_modules/
+__pycache__/
+.venv/
+test-results/
+
+# Environment secrets
+.env
+.env.*
+!.env.example
+
+# Private keys and credential files
+*.pem
+*.key
+*.p12
+*.pfx
+credentials.json
+secrets.json
+service-account*.json

@@ -1,0 +1,22 @@
+{
+  "name": "playwright-core",
+  "version": "1.58.2",
+  "license": "Apache-2.0",
+  "shasum": "ac5f5b4b10d29bcf934415f0b8d133b34b0dcb13",
+  "tarball": "https://registry.npmjs.org/playwright-core/-/playwright-core-1.58.2.tgz",
+  "fileCount": 363,
+  "integrity": "sha512-yZkEtftgwS8CsfYo7nm0KE8jsvm6i/PTgVtB8DL726wNf6H2IMsDuxCpJj59KDaxCtSnrWan2AeDqM7JBaultg==",
+  "signatures": [
+    {
+      "sig": "MEUCIHLExwzbfBqyZRmNbFDK46b0AH5q4B7oHH8p4aGJ2RMdAiEA4DDo5w0oPKSx66Ol7m9nGm/8aZnsFJluNUmPzcA9euE=",
+      "keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+    }
+  ],
+  "attestations": {
+    "url": "https://registry.npmjs.org/-/npm/v1/attestations/playwright-core@1.58.2",
+    "provenance": {
+      "predicateType": "https://slsa.dev/provenance/v1"
+    }
+  },
+  "unpackedSize": 9312969
+}

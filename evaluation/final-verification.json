@@ -1,0 +1,132 @@
+{
+  "date": "2026-12-14",
+  "scope": "Member B final synthetic verification, no model retraining or live-site/host clipboard access",
+  "os": "Windows-11-10.0.26200-SP0",
+  "node": "v24.22.3",
+  "checks": [
+    {
+      "command": "python build.py",
+      "exit_code": 0,
+      "seconds": 0.6,
+      "output": ""
+    },
+    {
+      "command": "python guard/build.py",
+      "exit_code": 0,
+      "seconds": 0.2,
+      "output": ""
+    },
+    {
+      "command": "python tools/final_fixtures.py",
+      "exit_code": 0,
+      "seconds": 0.72,
+      "output": "Generated synthetic parser fixtures\n"
+    },
+    {
+      "command": "node verify.js",
+      "exit_code": 0,
+      "seconds": 0.21,
+      "output": "rules [ 23, 1, 7 ] 36 36\n┌─────────┬───┬───┬───┐\n│ (index) │ 0 │ 1 │ 2 │\n├─────────┼───┼───┼───┤\n│ PERSON  │ 0 │ 0 │ 7 │\n│ PHONE   │ 4 │ 0 │ 0 │\n│ RIB     │ 2 │ 0 │ 0 │\n│ CCP     │ 2 │ 0 │ 0 │\n│ CARD    │ 2 │ 0 │ 0 │\n│ EMAIL   │ 2 │ 0 │ 0 │\n│ NIN     │ 2 │ 0 │ 0 │\n│ ACCOUNT │ 2 │ 0 │ 0 │\n│ NIF     │ 2 │ 0 │ 0 │\n│ ADDRESS │ 2 │ 0 │ 0 │\n│ DOB     │ 3 │ 0 │ 0 │\n│ LONG    │ 0 │ 1 │ 0 │\n└─────────┴───┴───┴───┘\nbalanced [ 28, 1, 2 ] 36 36\n┌─────────┬───┬───┬───┐\n│ (index) │ 0 │ 1 │ 2 │\n├─────────┼───┼───┼───┤\n│ PERSON  │ 5 │ 0 │ 2 │\n│ PHONE   │ 4 │ 0 │ 0 │\n│ RIB     │ 2 │ 0 │ 0 │\n│ CCP     │ 2 │ 0 │ 0 │\n│ CARD    │ 2 │ 0 │ 0 │\n│ EMAIL   │ 2 │ 0 │ 0 │\n│ NIN     │ 2 │ 0 │ 0 │\n│ ACCOUNT │ 2 │ 0 │ 0 │\n│ NIF     │ 2 │ 0 │ 0 │\n│ ADDRESS │ 2 │ 0 │ 0 │\n│ DOB     │ 3 │ 0 │ 0 │\n│ LONG    │ 0 │ 1 │ 0 │\n└─────────┴───┴───┴───┘\nstrict [ 28, 23, 2 ] 36 18\n┌─────────┬───┬────┬───┐\n│ (index) │ 0 │ 1  │ 2 │\n├─────────┼───┼────┼───┤\n│ PERSON  │ 5 │ 0  │ 2 │\n│ NUMBER  │ 0 │ 22 │ 0 │\n│ PHONE   │ 4 │ 0  │ 0 │\n│ RIB     │ 2 │ 0  │ 0 │\n│ CCP     │ 2 │ 0  │ 0 │\n│ CARD    │ 2 │ 0  │ 0 │\n│ EMAIL   │ 2 │ 0  │ 0 │\n│ NIN     │ 2 │ 0  │ 0 │\n│ ACCOUNT │ 2 │ 0  │ 0 │\n│ NIF     │ 2 │ 0  │ 0 │\n│ ADDRESS │ 2 │ 0  │ 0 │\n│ DOB     │ 3 │ 0  │ 0 │\n│ LONG    │ 0 │ 1  │ 0 │\n└─────────┴───┴────┴───┘\n"
+    },
+    {
+      "command": "node tools/product_test.cjs",
+      "exit_code": 0,
+      "seconds": 0.33,
+      "output": "PASS Cumulative disclosure requires fresh review, retains metadata only and enforces session capacity\nPASS Exact local calculations and ratios\nPASS Decimal comma, Arabic digits, half-away rounding and negative headroom\nPASS Monthly and annual normalization preserves financial relationships\nPASS Reject missing/zero/mixed currency/unsupported period/ambiguous decimals\nPASS Select derived indicators only after mandatory schema and integrity checks\nPASS Changed amount/currency/date, extra identity and missing required facts fail integrity\nPASS Complaint selectively discloses only authorized exact transaction facts\nPASS Internal reporting uses generalization with local reviewer restrictions\nPASS Unknown purpose, recipient, role, document context and secret never disclose\nPASS Provider failure and invalid responses fail closed without model fallback\nPASS Explicit duration integrity and identifier-like amounts cannot bypass a task schema\nPASS Unicode adapter rejects surrogate splits, overlaps, NaN and non-UTF16 contracts\nPASS Passport excludes originals and mappings; fingerprint detects output changes\nProduct checks: 14\n"
+    },
+    {
+      "command": "node tools/protection_test.cjs",
+      "exit_code": 0,
+      "seconds": 0.27,
+      "output": "PASS policy aliases, suppression, roles, task fields, residual checks and context\n"
+    },
+    {
+      "command": "node tools/policy_test.cjs",
+      "exit_code": 0,
+      "seconds": 0.12,
+      "output": "PASS policy: schema, deny precedence, fields, Arabic digits, ambiguity, residual grammar, prompt injection\n"
+    },
+    {
+      "command": "node tools/contracts_test.cjs",
+      "exit_code": 0,
+      "seconds": 0.17,
+      "output": "PASS span round trips, surrogate/combining/RTL offsets, nonoverlap, token collision/repeats, scope reset and Guard input limits\n"
+    },
+    {
+      "command": "node tools/completion_test.cjs",
+      "exit_code": 0,
+      "seconds": 0.34,
+      "output": "PASS Import actual existing evaluation without retaining record-level data\nPASS Reject inconsistent metrics and unsupported aggregate input\nPASS Institutional policy and role restrictions execute before disclosure\nPASS Authorized repayment duration remains exact and mandatory\nPASS Structured local requests reject prohibited fields and stale context\nPASS Inspection blocks unauthorized financial fields and mapping exposure\nPASS Mosaic groups repeated exports without original values\nPASS Provider unavailable selection fails closed across protection and Nexus\nPASS Verified artifacts, tokenizer handoff, Unicode conversion and provider failure\nPASS ONNX adapter handles verified tokenizer offsets and rejects truncation\nCompletion core checks: 10\n"
+    },
+    {
+      "command": "node guard/consent_test.cjs",
+      "exit_code": 0,
+      "seconds": 0.28,
+      "output": "PASS clipboard monitoring requires consent and revocation invalidates review\nPASS approval requires review in main process\nPASS review then approve writes exactly the approved text once\nPASS changed clipboard rejects stale approval\nPASS no asynchronous gap in clipboard compare and write\nPASS dismiss invalidates reviewed approval\nPASS reject foreign frames and malformed IPC IDs\nPASS reject residual content in clipboard IPC\nPASS explicit manual copy remains available\n"
+    },
+    {
+      "command": "node gateway/test.cjs",
+      "exit_code": 0,
+      "seconds": 1.25,
+      "output": "PASS local token vault, API auth, role, origin and schema\nPASS shared engine, policy, authenticated restore, deny and clear\n"
+    },
+    {
+      "command": "node tools/browser_test.cjs",
+      "exit_code": 0,
+      "seconds": 31.9,
+      "output": "Browser 159.0.8154.58\nPASS Standalone offline HTML loads with neural model\nPASS web baseline, corrections, XSS, mobile and report\nPASS SATR2 security and six quality checks\nPASS structured export binds review, blocks secrets and preserves original offsets\nPASS Guard two-stage consent, cancel, unsupported and multi-file\nPASS Guard cancellation during asynchronous file read\nPASS Guard newer selection invalidates older async read; drops never auto-attach\nPASS Banking policy, JSON, consent, session isolation and blocked exports\nPASS Guard editor checks edited output and clears local responses\n"
+    },
+    {
+      "command": "node tools/product_browser.cjs",
+      "exit_code": 0,
+      "seconds": 42.83,
+      "output": "PASS Platform launches on localhost with Workspace preserved\nPASS Reconciliation required before Nexus calculation\nPASS Nexus computes, evaluates five strategies and retains required ratios only\nPASS Single-use approval exports reviewed JSON, not source or mappings\nPASS Repeated export requires cumulative review and revoking it cancels approval\nPASS Worksheet change cancels approval and clears passport/output\nPASS Expired approval cannot download even before the expiry timer runs\nPASS Mixed currencies and zero income block disclosure\nPASS Passport is bound to output and excludes originals\nPASS Arabic RTL and French interfaces keep output values unchanged\nPASS Document change clears the financial worksheet and stale approval\nPASS Complaint export preserves authorized amount, currency and exact date\nPASS Internal report blocks external disclosure then permits local generalization\nPASS SATR Lab shows measured candidate utility without invented AI scores\nPASS No browser persistence, external requests or runtime errors\nPASS Session metadata survives document changes and Workspace clear erases it\nPASS Standalone offline HTML runs Nexus without a server\nPASS Workspace detector exceptions clear prior output and block all export paths\nProduct browser checks: 18\n"
+    },
+    {
+      "command": "node tools/completion_browser.cjs",
+      "exit_code": 0,
+      "seconds": 12.22,
+      "output": "PASS Startup and explicit Workspace approval\nPASS Classification annotation is reversible and invalidates consent\nPASS Structured field request requires its own approval and preserves task gate\nPASS Policy mutation revokes approval and local-only policy blocks external output\nPASS Lab imports actual aggregates and rejects corrupted counts\nPASS Unavailable future model visibly blocks every product disclosure\nPASS Arabic and French new surfaces preserve document text and layout\nPASS Session clear removes imported evidence\nPASS Guard editor multilingual smoke without clipboard access\nCompletion browser scenarios: 9\n"
+    },
+    {
+      "command": "python tools/scan_secrets.py",
+      "exit_code": 0,
+      "seconds": 3.8,
+      "output": "{\"date\": \"2026-12-14\", \"rules\": [\"private-key\", \"github-token\", \"openai-token\", \"aws-access-id\", \"slack-token\"], \"working_files\": 191, \"reachable_git_blobs\": 92, \"refs_scope\": \"all local refs; unreachable/reflog-only objects and remote-only history not included\", \"unscanned_objects\": []}\nPotential credential findings: 0 (values never printed)\n"
+    },
+    {
+      "command": "python tools/package_check.py",
+      "exit_code": 0,
+      "seconds": 0.41,
+      "output": "PASS generated script hashes, no-egress CSP, headers, offline ZIP and Guard source consistency\n"
+    },
+    {
+      "command": "node tools/utility_final.cjs",
+      "exit_code": 0,
+      "seconds": 0.9,
+      "output": "[\n  {\n    \"mode\": \"rules\",\n    \"quality\": {\n      \"total\": 84,\n      \"original\": 84,\n      \"protected\": 84,\n      \"original_score\": 1,\n      \"protected_score\": 1,\n      \"utility_loss\": 0\n    },\n    \"over_masking\": {\n      \"unit\": \"UTF-16 code units\",\n      \"non_sensitive\": 1598,\n      \"masked_non_sensitive\": 0,\n      \"rate\": 0\n    },\n    \"sensitive_coverage\": {\n      \"labelled_units\": 290,\n      \"masked_units\": 186,\n      \"labelled_mentions\": 17,\n      \"partially_or_fully_missed_mentions\": 8\n    }\n  },\n  {\n    \"mode\": \"balanced\",\n    \"quality\": {\n      \"total\": 84,\n      \"original\": 84,\n      \"protected\": 84,\n      \"original_score\": 1,\n      \"protected_score\": 1,\n      \"utility_loss\": 0\n    },\n    \"over_masking\": {\n      \"unit\": \"UTF-16 code units\",\n      \"non_sensitive\": 1598,\n      \"masked_non_sensitive\": 0,\n      \"rate\": 0\n    },\n    \"sensitive_coverage\": {\n      \"labelled_units\": 290,\n      \"masked_units\": 276,\n      \"labelled_mentions\": 17,\n      \"partially_or_fully_missed_mentions\": 1\n    }\n  },\n  {\n    \"mode\": \"strict\",\n    \"quality\": {\n      \"total\": 84,\n      \"original\": 84,\n      \"protected\": 54,\n      \"original_score\": 1,\n      \"protected_score\": 0.6428571428571429,\n      \"utility_loss\": 0.35714285714285715\n    },\n    \"over_masking\": {\n      \"unit\": \"UTF-16 code units\",\n      \"non_sensitive\": 1598,\n      \"masked_non_sensitive\": 166,\n      \"rate\": 0.10387984981226533\n    },\n    \"sensitive_coverage\": {\n      \"labelled_units\": 290,\n      \"masked_units\": 276,\n      \"labelled_mentions\": 17,\n      \"partially_or_fully_missed_mentions\": 1\n    }\n  },\n  {\n    \"mode\": \"advanced\",\n    \"quality\": {\n      \"total\": 84,\n      \"original\": 84,\n      \"protected\": 84,\n      \"original_score\": 1,\n      \"protected_score\": 1,\n      \"utility_loss\": 0\n    },\n    \"over_masking\": {\n      \"unit\": \"UTF-16 code units\",\n      \"non_sensitive\": 1598,\n      \"masked_non_sensitive\": 18,\n      \"rate\": 0.011264080100125156\n    },\n    \"sensitive_coverage\": {\n      \"labelled_units\": 290,\n      \"masked_units\": 276,\n      \"labelled_mentions\": 17,\n      \"partially_or_fully_missed_mentions\": 1\n    }\n  }\n]\n"
+    },
+    {
+      "command": "node tools/final_browser.cjs",
+      "exit_code": 0,
+      "seconds": 14.36,
+      "output": "PASS Offline startup, library integrity boundary and no page exceptions\nPASS DOCX auxiliary parts, Unicode and combining marks\nPASS Malformed, active, traversal, expansion, DTD and tracked revisions fail closed\nPASS PDF extraction of French and Arabic synthetic text offline\nPASS PDF encrypted, blank and page limits have explicit failures\nPASS Intake extension, MIME, size, UTF-8, JSON ambiguity and cancellation\nPASS Hard worker deadline terminates a simulated hung parser\nPASS Consistent repeated pseudonyms and protected text alignment\nPASS Export format mutation revokes approval; TXT/JSON/DOCX contain only protected text\nPASS Bulk re-mask is reversible and both changes revoke consent\nPASS Aggregate report contains no source values or mappings\nPASS Final Lab import by type and language; consistent partitions required\nPASS AR/FR/EN import and utility controls, keyboard regions, mobile layout\nPASS Session isolation, no canary logs/storage/network and clear\n"
+    },
+    {
+      "command": "node tools/final_security.cjs",
+      "exit_code": 0,
+      "seconds": 3.18,
+      "output": "PASS Reject lone-surrogate JSON\nPASS Reject lone-surrogate export\nPASS workspaceReviewed available for synthetic review\nPASS workspaceReviewed expiry blocks download\nPASS policyReviewed available for synthetic review\nPASS policyReviewed expiry blocks download\nPASS privacyApproved available for synthetic review\nPASS privacyApproved expiry blocks download\nPASS Unsignalled role mutation invalidates policy approval\nPASS Lab rejects non-boolean completeness flag\n"
+    }
+  ],
+  "prior_failures": [
+    {
+      "command": "node tools/utility_final.cjs",
+      "exit_code": 1,
+      "seconds": 0.33,
+      "output": "evalmachine.<anonymous>:119\n    const bytes=Uint8Array.from(atob(encoded.data),ch=>ch.charCodeAt(0))\n                           ^\n\nReferenceError: atob is not defined\n    at unpack (evalmachine.<anonymous>:119:28)\n    at evalmachine.<anonymous>:125:93\n    at Array.map (<anonymous>)\n    at Object.predict (evalmachine.<anonymous>:125:77)\n    at Object.advancedScan [as scan] (evalmachine.<anonymous>:380:75)\n    at Object.<anonymous> ($REPO\\tools\\utility_final.cjs:11:49)\n    at Module._compile (node:internal/modules/cjs/loader:1937:14)\n    at Object..js (node:internal/modules/cjs/loader:2070:10)\n    at Module.load (node:internal/modules/cjs/loader:1658:32)\n    at node:internal/modules/cjs/loader:1450:12\n\nNode.js v24.22.3\n"
+    }
+  ],
+  "member_a_files_checked": 24,
+  "member_a_files_unchanged": true
+}

@@ -1,0 +1,182 @@
+[
+  {
+    "id": "final-fr-transfer-0",
+    "priority": "all core spans",
+    "status": "UNREVIEWED"
+  },
+  {
+    "id": "final-fr-complaint-0",
+    "priority": "all core spans",
+    "status": "UNREVIEWED"
+  },
+  {
+    "id": "final-fr-kyc-0",
+    "priority": "all core spans",
+    "status": "UNREVIEWED"
+  },
+  {
+    "id": "final-fr-postal-0",
+    "priority": "all core spans",
+    "status": "UNREVIEWED"
+  },
+  {
+    "id": "final-fr-financing-0",
+    "priority": "all core spans",
+    "status": "UNREVIEWED"
+  },
+  {
+    "id": "final-fr-statement-0",
+    "priority": "all core spans",
+    "status": "UNREVIEWED"
+  },
+  {
+    "id": "final-fr-contract-0",
+    "priority": "all core spans",
+    "status": "UNREVIEWED"
+  },
+  {
+    "id": "final-fr-memo-0",
+    "priority": "all core spans",
+    "status": "UNREVIEWED"
+  },
+  {
+    "id": "final-fr-dispute-0",
+    "priority": "all core spans",
+    "status": "UNREVIEWED"
+  },
+  {
+    "id": "final-fr-tax-0",
+    "priority": "all core spans",
+    "status": "UNREVIEWED"
+  },
+  {
+    "id": "final-fr-negative-0",
+    "priority": "negative or natural",
+    "status": "UNREVIEWED"
+  },
+  {
+    "id": "final-fr-natural-0",
+    "priority": "negative or natural",
+    "status": "UNREVIEWED"
+  },
+  {
+    "id": "final-ar-transfer-0",
+    "priority": "all core spans",
+    "status": "UNREVIEWED"
+  },
+  {
+    "id": "final-ar-complaint-0",
+    "priority": "all core spans",
+    "status": "UNREVIEWED"
+  },
+  {
+    "id": "final-ar-kyc-0",
+    "priority": "all core spans",
+    "status": "UNREVIEWED"
+  },
+  {
+    "id": "final-ar-postal-0",
+    "priority": "all core spans",
+    "status": "UNREVIEWED"
+  },
+  {
+    "id": "final-ar-financing-0",
+    "priority": "all core spans",
+    "status": "UNREVIEWED"
+  },
+  {
+    "id": "final-ar-statement-0",
+    "priority": "all core spans",
+    "status": "UNREVIEWED"
+  },
+  {
+    "id": "final-ar-contract-0",
+    "priority": "all core spans",
+    "status": "UNREVIEWED"
+  },
+  {
+    "id": "final-ar-memo-0",
+    "priority": "all core spans",
+    "status": "UNREVIEWED"
+  },
+  {
+    "id": "final-ar-dispute-0",
+    "priority": "all core spans",
+    "status": "UNREVIEWED"
+  },
+  {
+    "id": "final-ar-tax-0",
+    "priority": "all core spans",
+    "status": "UNREVIEWED"
+  },
+  {
+    "id": "final-ar-negative-0",
+    "priority": "negative or natural",
+    "status": "UNREVIEWED"
+  },
+  {
+    "id": "final-ar-natural-0",
+    "priority": "negative or natural",
+    "status": "UNREVIEWED"
+  },
+  {
+    "id": "final-mixed-transfer-0",
+    "priority": "all core spans",
+    "status": "UNREVIEWED"
+  },
+  {
+    "id": "final-mixed-complaint-0",
+    "priority": "all core spans",
+    "status": "UNREVIEWED"
+  },
+  {
+    "id": "final-mixed-kyc-0",
+    "priority": "all core spans",
+    "status": "UNREVIEWED"
+  },
+  {
+    "id": "final-mixed-postal-0",
+    "priority": "all core spans",
+    "status": "UNREVIEWED"
+  },
+  {
+    "id": "final-mixed-financing-0",
+    "priority": "all core spans",
+    "status": "UNREVIEWED"
+  },
+  {
+    "id": "final-mixed-statement-0",
+    "priority": "all core spans",
+    "status": "UNREVIEWED"
+  },
+  {
+    "id": "final-mixed-contract-0",
+    "priority": "all core spans",
+    "status": "UNREVIEWED"
+  },
+  {
+    "id": "final-mixed-memo-0",
+    "priority": "all core spans",
+    "status": "UNREVIEWED"
+  },
+  {
+    "id": "final-mixed-dispute-0",
+    "priority": "all core spans",
+    "status": "UNREVIEWED"
+  },
+  {
+    "id": "final-mixed-tax-0",
+    "priority": "all core spans",
+    "status": "UNREVIEWED"
+  },
+  {
+    "id": "final-mixed-negative-0",
+    "priority": "negative or natural",
+    "status": "UNREVIEWED"
+  },
+  {
+    "id": "final-mixed-natural-0",
+    "priority": "negative or natural",
+    "status": "UNREVIEWED"
+  }
+]

@@ -1,0 +1,42 @@
+{
+  "date_utc": "2026-12-14T14:06:52.224033+00:00",
+  "scope": "local Member B source, demo and presentation delivery; no publication",
+  "checks": [
+    {
+      "command": "python tools/verify_product.py",
+      "exit_code": 0,
+      "seconds": 84.955,
+      "output": "PASS python build.py\nPASS python guard/build.py\nPASS node verify.js\nPASS node tools/product_test.cjs\nPASS node tools/protection_test.cjs\nPASS node tools/policy_test.cjs\nPASS node tools/contracts_test.cjs\nPASS node guard/consent_test.cjs\nPASS node gateway/test.cjs\nPASS node tools/browser_test.cjs\nPASS node tools/product_browser.cjs\nPASS python tools/package_check.py\n"
+    },
+    {
+      "command": "python tools/build_product_pitch.py",
+      "exit_code": 0,
+      "seconds": 0.181,
+      "output": "Built local Nexus pitch from measured product results and real screenshots.\n"
+    },
+    {
+      "command": "node tools/render_product_pitch.cjs",
+      "exit_code": 0,
+      "seconds": 9.854,
+      "output": "PASS 10 local slides, navigation, notes, geometry and PDF export\n"
+    },
+    {
+      "command": "python tools/sbom.py",
+      "exit_code": 0,
+      "seconds": 0.316,
+      "output": "Wrote source-scope CycloneDX inventory: 70 components\n"
+    },
+    {
+      "command": "python build.py",
+      "exit_code": 0,
+      "seconds": 0.387,
+      "output": ""
+    },
+    {
+      "command": "python tools/package_check.py",
+      "exit_code": 0,
+      "seconds": 0.328,
+      "output": "PASS generated script hashes, no-egress CSP, headers, offline ZIP and Guard source consistency\n"
+    }
+  ]
+}

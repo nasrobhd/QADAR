@@ -1,0 +1,63 @@
+{
+  "status": "passed",
+  "unique_ids": 640,
+  "labels": [
+    "ACCOUNT",
+    "ADDRESS",
+    "CARD",
+    "CASNOS",
+    "CCP",
+    "CNAS",
+    "CONTRACT_ID",
+    "CUSTOMER_ID",
+    "DOB",
+    "EMAIL",
+    "IBAN",
+    "NIF",
+    "NIN",
+    "NIS",
+    "ORG",
+    "PASSPORT",
+    "PERSON",
+    "PHONE",
+    "RC",
+    "RIB",
+    "RIP",
+    "SECRET"
+  ],
+  "splits": {
+    "train": {
+      "rows": 320,
+      "entities": 1257,
+      "duplicate_body_count_against_prior_rows": 0,
+      "duplicate_body_rate": 0.0,
+      "template_overlap_with_prior_splits": 0,
+      "template_overlap_rate": 0.0
+    },
+    "dev": {
+      "rows": 80,
+      "entities": 312,
+      "duplicate_body_count_against_prior_rows": 0,
+      "duplicate_body_rate": 0.0,
+      "template_overlap_with_prior_splits": 80,
+      "template_overlap_rate": 1.0
+    },
+    "test": {
+      "rows": 160,
+      "entities": 629,
+      "duplicate_body_count_against_prior_rows": 0,
+      "duplicate_body_rate": 0.0,
+      "template_overlap_with_prior_splits": 160,
+      "template_overlap_rate": 1.0
+    },
+    "challenge": {
+      "rows": 80,
+      "entities": 312,
+      "duplicate_body_count_against_prior_rows": 0,
+      "duplicate_body_rate": 0.0,
+      "template_overlap_with_prior_splits": 0,
+      "template_overlap_rate": 0.0
+    }
+  },
+  "overlap_method": "Remove first provenance line; replace gold spans with label, digits with #. Order: train/dev/test/challenge. No semantic similarity claim."
+}

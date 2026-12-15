@@ -1,0 +1,32 @@
+flowchart TD
+ subgraph device[Local device trust boundary]
+  employee[Employee / application] --> intake[Bounded TXT / JSON / DOCX input]
+  guard[Guard editor / consented clipboard / browser interception] --> intake
+  api[Authenticated loopback API / isolated worker] --> detection
+  intake --> raw[Original text in memory only]
+  raw --> detection[Existing banking detector + embedded neural model]
+  adapter[Verified provider / tokenizer / runtime adapter] -. future approved model .-> detection
+  detection --> entities[Validated UTF-16 spans / entity types]
+  entities --> review[Human review / mask / annotation / overlap inspection]
+  review --> policy[Role + purpose + destination + institutional policy simulation]
+  policy --> protect[Pseudonymization / suppression / task fields]
+  policy --> nexus[Nexus financial computation + five candidates]
+  raw --> mapping[Isolated temporary token mapping]
+  mapping --> localRestore[Explicit local response reveal only]
+  nexus --> integrity[Closed-schema financial integrity]
+  protect --> inspection[Deterministic residual privacy inspection]
+  integrity --> inspection
+  requests[Session / revision / purpose / recipient bound field requests] --> review
+  inspection --> approval[Explicit current-output approval / expiry / invalidation]
+  mosaic[Metadata-only Nexus history and cumulative warning] --> approval
+  approval --> output[Authorized protected output]
+  output --> mosaic
+  output --> passport[Passport metadata + salted fingerprint]
+  reports[AI team's existing evaluation JSON] --> lab[Validated aggregate-only Lab dashboard]
+  lab -. informs review; never establishes anonymity .-> review
+  failure[Invalid model / policy / integrity / stale approval] --> block[Block disclosure or require local processing]
+ end
+ output --> export[User-controlled local file / approved clipboard action]
+ passport --> metadata[Metadata JSON export]
+ export -. user-controlled sharing outside SATR .-> recipient[External recipient trust boundary]
+ originalNote[No automatic external AI forwarding; role selectors are not authentication]

@@ -1,0 +1,66 @@
+{
+  "date_utc": "2026-12-14T01:13:29.452016+00:00",
+  "os": "Windows-11-10.0.26200-SP0",
+  "python": "3.15.2",
+  "node": "v24.22.3",
+  "node_host": "Code.exe",
+  "base_commit": "2431b3aab1330c15aeaeb863b51bdd72a6f670dc",
+  "branch": "feature/satr-v2-consent-evidence",
+  "scope": "local synthetic browser mocks and fake clipboard only; no native Electron/MV3/live-site validation",
+  "checks": [
+    {
+      "command": "python build.py",
+      "exit_code": 0,
+      "seconds": 0.322,
+      "output": ""
+    },
+    {
+      "command": "python guard/build.py",
+      "exit_code": 0,
+      "seconds": 0.188,
+      "output": ""
+    },
+    {
+      "command": "node verify.js",
+      "exit_code": 0,
+      "seconds": 0.219,
+      "output": "rules [ 23, 1, 7 ] 36 36\n┌─────────┬───┬───┬───┐\n│ (index) │ 0 │ 1 │ 2 │\n├─────────┼───┼───┼───┤\n│ PERSON  │ 0 │ 0 │ 7 │\n│ PHONE   │ 4 │ 0 │ 0 │\n│ RIB     │ 2 │ 0 │ 0 │\n│ CCP     │ 2 │ 0 │ 0 │\n│ CARD    │ 2 │ 0 │ 0 │\n│ EMAIL   │ 2 │ 0 │ 0 │\n│ NIN     │ 2 │ 0 │ 0 │\n│ ACCOUNT │ 2 │ 0 │ 0 │\n│ NIF     │ 2 │ 0 │ 0 │\n│ ADDRESS │ 2 │ 0 │ 0 │\n│ DOB     │ 3 │ 0 │ 0 │\n│ LONG    │ 0 │ 1 │ 0 │\n└─────────┴───┴───┴───┘\nbalanced [ 28, 1, 2 ] 36 36\n┌─────────┬───┬───┬───┐\n│ (index) │ 0 │ 1 │ 2 │\n├─────────┼───┼───┼───┤\n│ PERSON  │ 5 │ 0 │ 2 │\n│ PHONE   │ 4 │ 0 │ 0 │\n│ RIB     │ 2 │ 0 │ 0 │\n│ CCP     │ 2 │ 0 │ 0 │\n│ CARD    │ 2 │ 0 │ 0 │\n│ EMAIL   │ 2 │ 0 │ 0 │\n│ NIN     │ 2 │ 0 │ 0 │\n│ ACCOUNT │ 2 │ 0 │ 0 │\n│ NIF     │ 2 │ 0 │ 0 │\n│ ADDRESS │ 2 │ 0 │ 0 │\n│ DOB     │ 3 │ 0 │ 0 │\n│ LONG    │ 0 │ 1 │ 0 │\n└─────────┴───┴───┴───┘\nstrict [ 28, 23, 2 ] 36 18\n┌─────────┬───┬────┬───┐\n│ (index) │ 0 │ 1  │ 2 │\n├─────────┼───┼────┼───┤\n│ PERSON  │ 5 │ 0  │ 2 │\n│ NUMBER  │ 0 │ 22 │ 0 │\n│ PHONE   │ 4 │ 0  │ 0 │\n│ RIB     │ 2 │ 0  │ 0 │\n│ CCP     │ 2 │ 0  │ 0 │\n│ CARD    │ 2 │ 0  │ 0 │\n│ EMAIL   │ 2 │ 0  │ 0 │\n│ NIN     │ 2 │ 0  │ 0 │\n│ ACCOUNT │ 2 │ 0  │ 0 │\n│ NIF     │ 2 │ 0  │ 0 │\n│ ADDRESS │ 2 │ 0  │ 0 │\n│ DOB     │ 3 │ 0  │ 0 │\n│ LONG    │ 0 │ 1  │ 0 │\n└─────────┴───┴────┴───┘\n"
+    },
+    {
+      "command": "node guard/consent_test.cjs",
+      "exit_code": 0,
+      "seconds": 0.128,
+      "output": "PASS approval requires review in main process\nPASS review then approve writes exactly the approved text once\nPASS changed clipboard rejects stale approval\nPASS no asynchronous gap in clipboard compare and write\nPASS dismiss invalidates reviewed approval\nPASS reject foreign frames and malformed IPC IDs\nPASS explicit manual copy remains available\n"
+    },
+    {
+      "command": "node tools/contracts_test.cjs",
+      "exit_code": 0,
+      "seconds": 0.173,
+      "output": "PASS span round trips, surrogate/combining/RTL offsets, nonoverlap, token collision/repeats, scope reset and Guard input limits\n"
+    },
+    {
+      "command": "node tools/policy_test.cjs",
+      "exit_code": 0,
+      "seconds": 0.114,
+      "output": "PASS policy: schema, deny precedence, fields, Arabic digits, ambiguity, residual grammar, prompt injection\n"
+    },
+    {
+      "command": "python tools/validate_dataset.py",
+      "exit_code": 0,
+      "seconds": 0.157,
+      "output": "{\n  \"status\": \"passed\",\n  \"unique_ids\": 640,\n  \"labels\": [\n    \"ACCOUNT\",\n    \"ADDRESS\",\n    \"CARD\",\n    \"CASNOS\",\n    \"CCP\",\n    \"CNAS\",\n    \"CONTRACT_ID\",\n    \"CUSTOMER_ID\",\n    \"DOB\",\n    \"EMAIL\",\n    \"IBAN\",\n    \"NIF\",\n    \"NIN\",\n    \"NIS\",\n    \"ORG\",\n    \"PASSPORT\",\n    \"PERSON\",\n    \"PHONE\",\n    \"RC\",\n    \"RIB\",\n    \"RIP\",\n    \"SECRET\"\n  ],\n  \"splits\": {\n    \"train\": {\n      \"rows\": 320,\n      \"entities\": 1257,\n      \"duplicate_body_count_against_prior_rows\": 0,\n      \"duplicate_body_rate\": 0.0,\n      \"template_overlap_with_prior_splits\": 0,\n      \"template_overlap_rate\": 0.0\n    },\n    \"dev\": {\n      \"rows\": 80,\n      \"entities\": 312,\n      \"duplicate_body_count_against_prior_rows\": 0,\n      \"duplicate_body_rate\": 0.0,\n      \"template_overlap_with_prior_splits\": 80,\n      \"template_overlap_rate\": 1.0\n    },\n    \"test\": {\n      \"rows\": 160,\n      \"entities\": 629,\n      \"duplicate_body_count_against_prior_rows\": 0,\n      \"duplicate_body_rate\": 0.0,\n      \"template_overlap_with_prior_splits\": 160,\n      \"template_overlap_rate\": 1.0\n    },\n    \"challenge\": {\n      \"rows\": 80,\n      \"entities\": 312,\n      \"duplicate_body_count_against_prior_rows\": 0,\n      \"duplicate_body_rate\": 0.0,\n      \"template_overlap_with_prior_splits\": 0,\n      \"template_overlap_rate\": 0.0\n    }\n  },\n  \"overlap_method\": \"Remove first provenance line; replace gold spans with label, digits with #. Order: train/dev/test/challenge. No semantic similarity claim.\"\n}\n"
+    },
+    {
+      "command": "python tools/package_check.py",
+      "exit_code": 0,
+      "seconds": 0.309,
+      "output": "PASS generated script hashes, no-egress CSP, headers, offline ZIP and Guard source consistency\n"
+    },
+    {
+      "command": "node tools/browser_test.cjs",
+      "exit_code": 0,
+      "seconds": 22.155,
+      "output": "Browser 159.0.8154.58\nPASS web baseline, corrections, XSS, mobile and report\nPASS SATR2 security and six quality checks\nPASS structured export binds review, blocks secrets and preserves original offsets\nPASS Guard two-stage consent, cancel, unsupported and multi-file\nPASS Guard cancellation during asynchronous file read\nPASS Guard newer selection invalidates older async read; drops never auto-attach\n"
+    }
+  ]
+}

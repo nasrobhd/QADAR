@@ -1,6 +1,207 @@
-# Satr | BankTech C4
+# QADR | قَدْر — BankTech C4
+
+## QADR Chat + Gemini ? 15 December 2026
+
+Start the local Privacy-First AI Workspace from this directory:
+
+```powershell
+py -m pip install -r gateway/requirements.txt
+py tools/chat.py
+```
+
+Requires Python and Node 20.12+ (or the installed VS Code Node runtime on Windows).
+Set `GEMINI_API_KEY` in a local `.env`, using `.env.example` as the template.
+Never distribute that file. Open **http://127.0.0.1:8790**. `GEMINI_MODEL` selects
+a discovered model; an unavailable model blocks sending without fallback.
+The offline `public/Satr.html` keeps Documents available without Gemini.
+
+Chat is a **synthetic-only, incomplete rules-based demonstration**. Confirm synthetic
+inputs, protect and inspect the entire payload, then explicitly approve its send.
+The original text and mapping stay in the local runtime; recognized sensitive
+values are replaced. Missed entities can remain: manual review is essential.
+Member A's final model is not connected to Chat or represented as ready.
+
+Chat now includes a purpose-aware skill selector for financial analysis, document
+intelligence, complaint drafting, compliance review, document comparison, and
+secure translation/reporting. The trusted local runtime provides deterministic
+LOCAL, HYBRID, PROTECTED_AI and BLOCKED routing. Skills and routes are bound into
+the exact approval digest; changing either invalidates the pending approval.
+
+[Demo and architecture](docs/QADR_CHAT.md) ? [Current checkpoint](docs/QADR_CHAT_CHECKPOINT.md).
+The local source distribution is `../QADR-Chat-Local.zip`; it requires a separately
+configured key and SDK installation. No hosting or publishing is included.
+Earlier completion and release notes below describe previous increments.
+
+
+The current frontend follows the supplied QADR identity: Carbon Black, Electric
+Amber and Warm Ivory, locally embedded Arabic/Latin fonts, and the supplied
+provisional Q mark. Open [the QADR introduction](public/welcome.html) or
+[the application](public/index.html). Workspace, Nexus, Trust, Lab, Settings and
+Guard share the identity, with AR/FR/EN and responsive layouts.
+See [the current brand guide](docs/QADR_BRAND.md). Existing `Satr*` schema
+identifiers and artifact filenames are retained for compatibility; the earlier
+release notes and pitch deliverables below remain historical.
+
+## Final C4 Member B increment · 14 December 2026
+
+Open [the updated offline application](public/Satr.html). Import synthetic TXT,
+JSON, PDF or DOCX; review both panels, correct detections, choose TXT/JSON/DOCX,
+and explicitly approve each export. PDF processing is entirely local. No push,
+deployment, publication or changes to Member A datasets/models were made.
+
+## Latest resumed state
+
+The latest recovery pass verified the existing implementation without restarting
+it or changing Member A files. `py tools/verify_final.py --resume` completed with
+exit code 0, including local builds, browser and security checks, utility
+evaluation, secret scanning and package checks. It also confirmed that 24 protected
+Member A dataset/model/recognizer files remained unchanged.
+
+See [the resume checkpoint](docs/RESUME_CHECKPOINT.md) for exact completed scope,
+remaining external validation and the next action. Native Windows Guard, MV3
+installation, live-site coverage, independent model/security review and full
+bilingual/screen-reader review remain open; they are not reported as passed.
+
+[Official C4 matrix](docs/C4_REQUIREMENTS.md) · [Arabic completion report](docs/COMPLETION_REPORT_AR.md)
+· [Security evidence](docs/SECURITY_VERIFICATION.md) · [Model integration readiness](docs/MODEL_INTEGRATION_READINESS.md)
+· [Utility results](evaluation/utility-final.json) · [Provenance review](docs/PROVENANCE_REVIEW.md).
+
+- PDF: pinned PDF.js, disposable worker, 5 MB / 40 text pages / 8 seconds.
+  Encrypted or textless pages fail clearly; no OCR or remote processing.
+- DOCX: validated ZIP/XML, body + headers/footers/notes/comments, bounded expansion;
+  tracked changes, active parts, embedded objects and malformed input rejected.
+- Protected DOCX is rebuilt with three XML/package parts and no original metadata,
+  attachments or revision history. TXT/JSON include approved text only. No PDF export.
+- Reversible bulk re-mask, localized input/export controls, three task comparisons,
+  five-minute review expiry and export-format revision binding.
+- Lab imports aggregate metrics by entity type, language and their intersection;
+  complete-group reports must reconcile totals. Final Member A metrics remain pending.
+
+Measured on ten handwritten synthetic scenarios: Advanced retains **84/84**
+task fields; Strict **54/84**. Advanced still leaves **one of 17 labelled sensitive
+mentions** partially or fully visible. This is deterministic task evaluation, not
+LLM quality, independent NER accuracy or evidence of anonymity.
+
+Use [public/Satr-C4.zip](public/Satr-C4.zip) for the standalone package. The separate
+[final Member B source package](../SATR-C4-Final-MemberB.zip) has a
+[SHA-256 receipt](../SATR-C4-Final-MemberB.sha256); earlier source packages remain.
+Run `py build.py` and `py guard/build.py` to rebuild without downloads.
+`py tools/verify_final.py --resume` runs the recorded synthetic checks with existing
+Playwright core/Chrome and Node (or VS Code's Node host). Parser fixture generation
+uses test-only `pypdf`; application users need none of these tools.
+
+Current evidence: [final-verification.json](evaluation/final-verification.json),
+[final-browser.json](evaluation/final-browser.json), [final-security.json](evaluation/final-security.json).
+Installed MV3/native clipboard, independent model/security evaluation, complex
+PDF reading order, full legacy localization and screen-reader review remain open.
+
+The earlier development notes below are retained as history. The current matrix,
+limits and evidence above supersede older “PDF unsupported” and “guide missing” statements.
+
+## Engineering completion · local build · 14 December 2026
+
+Nexus now includes policy simulation, exact repayment-duration validation and
+structured local field requests. Trust shows readable Passport metadata, grouped
+Mosaic history and provider status. Lab imports two aggregate evaluation JSON
+reports, including `evaluation/benchmark.json`, without retaining document records.
+Workspace copy/export requires explicit review; classification annotations are
+reversible. Guard clipboard monitoring starts only after explicit opt-in.
+
+[Arabic completion report](docs/COMPLETION_REPORT_AR.md) ·
+[Innovation matrix](docs/INNOVATION_MATRIX.md) · [Lab import](docs/LAB_IMPORT.md) ·
+[Model runtime contract](docs/MODEL_RUNTIME.md) · [Editable data flow](docs/DATA_FLOW.mmd).
+New focused checks: `tools/completion_test.cjs`, `tools/completion_browser.cjs`.
+Nexus also has one-at-a-time required-field review, repeated-export cumulative
+disclosure acknowledgement and a metadata-only Mosaic Shield ledger in Trust.
+The ledger contains field names, counts, purposes and recipients; it does not
+retain values or original text. Workspace Clear/session idle reset clears it.
+
+Latest verification passed: product and existing regression suites,
+10 completion-core checks, completion browser scenarios and source packaging.
+Future model weights/tokenizer/runtime, native Windows/MV3/live-site verification
+and independent privacy/AI evaluation remain pending. No publishing was performed.
+The locally packaged source archive is
+[SATR-MemberB.zip](../SATR-MemberB.zip); its checksum is
+[SATR-MemberB.sha256](../SATR-MemberB.sha256).
+
+## Member B product increment · 14 December 2026
+
+**SATR | ستر — Maximum Intelligence. Minimum Disclosure.**
+Open [public/Satr.html](public/Satr.html), then **Nexus → Load financing demo**.
+Confirm the fictional worksheet, compute, inspect the five candidates, reveal
+each required output field and approve one export. Subsequent Nexus exports
+require reviewing the cumulative disclosure shown in **Trust**. The session
+ledger retains field names and counts, never values; Workspace Clear resets it.
+**Trust** also provides a metadata-only Privacy Passport. Switch interface
+language with العربية / FR / EN. No external AI forwarding or loan decision.
+
+Nexus calculates debt/expense ratios and remaining income with exact minor units.
+It blocks invalid facts and unauthorized contexts, checks required financial
+integrity and invalidates approval after changes. Source facts are reconciled by
+the user; this is not an automatic financial-document extractor. The shared
+detector, recognizers, model weights and datasets remain Member A's responsibility.
+
+```powershell
+py tools/verify_product.py     # product + existing regressions, synthetic data only
+py tools/finalize_product.py   # verified local demo, PDF and SATR-MemberB.zip
+```
+
+[Progress tracker](docs/MEMBER_B_PROGRESS.md) · [Functional audit](docs/FUNCTIONAL_AUDIT.md)
+· [C4 matrix](docs/C4_REQUIREMENTS.md) · [AI integration](docs/AI_INTEGRATION.md)
+· [Security evidence](docs/SECURITY_VERIFICATION.md) · [Business model and SWOT](docs/BUSINESS_MODEL.md)
+· [Market research](docs/MARKET_RESEARCH.md) · [Legal report](docs/LEGAL_COMPLIANCE.md)
+· [Brand guide](docs/BRAND_GUIDELINES.md) · [Demo and jury Q&A](docs/DEMO.md).
+
+Current local presentation: [Nexus pitch](public/nexus-pitch.html),
+[PDF](public/Satr-Nexus-Pitch.pdf), [backup screenshot walkthrough](public/demo-nexus.webm).
+The old pitch remains historical. Current execution evidence is
+[product-integration.json](evaluation/product-integration.json); measured product
+task results are [product-measurements.json](evaluation/product-measurements.json),
+not AI accuracy. The official guide is now reconciled in the matrix; native Guard checks, complete legacy
+localization and institutional/legal acceptance remain open. No deployment made.
+
+## SATR V2 · local preview
+
+Open **[public/Satr.html](public/Satr.html)** or **Satr.html** in the smaller
+C4 ZIP. Use fictional data only. [Start here](docs/V2.md) for the workflow,
+policies, Guard setup and validation checklist. [Local API](gateway/README.md)
+· [model setup](MODEL_CARD.md). Run `py tools/local_api.py demo` from source.
+
+Advanced is now the default. The scores below are historical C4 baseline
+results. No general accuracy estimate has been measured for V2. The remaining
+sections preserve earlier project history and may describe older behavior.
 
 **Protecting banking documents before AI use**
+
+## Local engineering increment · 14 December 2026
+
+This working branch adds review-bound Guard approvals, cancellation during file
+scanning, a separate **Task fields only** export, dataset validation and reproducible
+evaluation. The broader test results expose substantial misses: balanced TP 203,
+FP 118, FN 426 on 629 labelled mentions. The older demo metrics below remain valid
+only for their original 18 cases. **Banking release is blocked.**
+
+Read [MODEL_CARD.md](MODEL_CARD.md), [DATASET_CARD.md](DATASET_CARD.md),
+[SECURITY.md](SECURITY.md) and the [release gates](docs/RELEASE_CHECKLIST.md).
+The new structured export permits only known fields for a selected purpose and
+requires separate review. It is a local cooperative feature, not authenticated DLP.
+Example: `Opération: virement; montant: 104000 DZD; durée: 36 mois.`
+
+On Windows, from this repository:
+
+```powershell
+py tools/bootstrap_browser.py  # pinned JavaScript test library only; no runtime install
+py tools/verify_all.py         # builds and checks using existing Node or signed VS Code
+py -m http.server 3000 --bind 127.0.0.1 --directory public
+```
+
+Open http://localhost:3000. The browser suite uses the installed Chrome by default;
+set `CHROMIUM` for another existing compatible executable, and `SATR_NODE` for Node.
+No test in `verify_all.py` reads or changes the host clipboard. The original Python
+Playwright smoke/security tests remain available but need their Python dependency.
+`tools/browser_test.cjs` exercises corresponding local browser flows without that
+dependency. For a benchmark rerun use Node on `tools/evaluate.cjs`; do not tune from
+test/challenge scores. Full command outputs are in `evaluation/test-evidence.json`.
 
 [Open Satr](https://satr-c4-ffmly.vercel.app/) · [Animated presentation](https://satr-c4-ffmly.vercel.app/pitch.html) · [Watch the MP4](https://satr-c4-ffmly.vercel.app/Satr.mp4) · [PDF slides](https://satr-c4-ffmly.vercel.app/Satr-Pitch.pdf) · [Offline ZIP](https://satr-c4-ffmly.vercel.app/Satr-C4.zip)
 
@@ -36,10 +237,10 @@ Open the [live workspace](https://satr-c4-ffmly.vercel.app/) in a current browse
 
 ### Input limits
 
-- **Pasted text** supports up to 12,000 JavaScript UTF-16 code units. Custom input removes selected invisible formatting controls.
+- **Pasted text** supports up to 12,000 JavaScript UTF-16 code units. Original characters and offsets are preserved. The structured export rejects selected invisible formatting controls; cooperative text review may miss obfuscated identifiers.
 - **TXT** accepts UTF-8 files up to 48 KB, subject to the same text limit.
-- **DOCX** accepts files up to 5 MB with up to 2 MB of main body XML. The importer reads the Word document part locally, checks its size and CRC, and flattens paragraphs and table cells. Headers, footers, formatting, embedded files and images are omitted. Complex layouts and tracked changes may produce incomplete or unexpected text.
-- PDF, scanned documents and OCR are outside this version. Export produces text rather than a reconstructed Word file.
+- **DOCX** accepts up to 5 MB, 2 MB per selected XML part and 4 MB across parsed parts. Body, headers, footers, notes and comments are extracted; ZIP bounds/CRC, DTD/entity/active-part checks apply. Tracked changes and embedded objects are rejected. Images and original layout are not reproduced.
+- **PDF** text extraction accepts up to 5 MB and 40 pages in an offline worker with an 8-second deadline. Textless pages and encrypted files are rejected. Complex layout, font mappings and reading order require review. No OCR. Exports: approved TXT, JSON or freshly regenerated DOCX; no PDF export.
 
 ## Satr Guard
 

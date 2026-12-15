@@ -1,0 +1,12 @@
+{
+  "date": "2026-12-14",
+  "scope": "Local source and offline packaging only; no push/deploy/publish",
+  "source_package": "SATR-C4-Final-MemberB.zip",
+  "sha256": "fef9f0ee73b97549888da36fb1a46cc58cce85c694739e6184c7755bf768806b",
+  "source_files": 223,
+  "member_a_files_unchanged": true,
+  "member_a_files_checked": 24,
+  "offline_package_sha256": "8865e9060b67ed6e1e633fb2454e189cf8ffb6c541fa80aaa475c7ba45fd3c91",
+  "all_source_archive_hashes_verified": true,
+  "guide": "User-supplied guide retained locally unchanged; excluded from redistribution"
+}

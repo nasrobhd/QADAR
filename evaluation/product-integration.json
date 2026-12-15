@@ -1,0 +1,83 @@
+{
+  "date_utc": "2026-12-14T14:06:52.445818+00:00",
+  "os": "Windows-11-10.0.26200-SP0",
+  "python": "3.15.2",
+  "node": "v24.22.3",
+  "scope": "Member B product; synthetic fixtures; no clipboard, live sites, training or AI performance evaluation",
+  "checks": [
+    {
+      "command": "python build.py",
+      "exit_code": 0,
+      "seconds": 0.556,
+      "output": ""
+    },
+    {
+      "command": "python guard/build.py",
+      "exit_code": 0,
+      "seconds": 0.451,
+      "output": ""
+    },
+    {
+      "command": "node verify.js",
+      "exit_code": 0,
+      "seconds": 0.837,
+      "output": "rules [ 23, 1, 7 ] 36 36\n┌─────────┬───┬───┬───┐\n│ (index) │ 0 │ 1 │ 2 │\n├─────────┼───┼───┼───┤\n│ PERSON  │ 0 │ 0 │ 7 │\n│ PHONE   │ 4 │ 0 │ 0 │\n│ RIB     │ 2 │ 0 │ 0 │\n│ CCP     │ 2 │ 0 │ 0 │\n│ CARD    │ 2 │ 0 │ 0 │\n│ EMAIL   │ 2 │ 0 │ 0 │\n│ NIN     │ 2 │ 0 │ 0 │\n│ ACCOUNT │ 2 │ 0 │ 0 │\n│ NIF     │ 2 │ 0 │ 0 │\n│ ADDRESS │ 2 │ 0 │ 0 │\n│ DOB     │ 3 │ 0 │ 0 │\n│ LONG    │ 0 │ 1 │ 0 │\n└─────────┴───┴───┴───┘\nbalanced [ 28, 1, 2 ] 36 36\n┌─────────┬───┬───┬───┐\n│ (index) │ 0 │ 1 │ 2 │\n├─────────┼───┼───┼───┤\n│ PERSON  │ 5 │ 0 │ 2 │\n│ PHONE   │ 4 │ 0 │ 0 │\n│ RIB     │ 2 │ 0 │ 0 │\n│ CCP     │ 2 │ 0 │ 0 │\n│ CARD    │ 2 │ 0 │ 0 │\n│ EMAIL   │ 2 │ 0 │ 0 │\n│ NIN     │ 2 │ 0 │ 0 │\n│ ACCOUNT │ 2 │ 0 │ 0 │\n│ NIF     │ 2 │ 0 │ 0 │\n│ ADDRESS │ 2 │ 0 │ 0 │\n│ DOB     │ 3 │ 0 │ 0 │\n│ LONG    │ 0 │ 1 │ 0 │\n└─────────┴───┴───┴───┘\nstrict [ 28, 23, 2 ] 36 18\n┌─────────┬───┬────┬───┐\n│ (index) │ 0 │ 1  │ 2 │\n├─────────┼───┼────┼───┤\n│ PERSON  │ 5 │ 0  │ 2 │\n│ NUMBER  │ 0 │ 22 │ 0 │\n│ PHONE   │ 4 │ 0  │ 0 │\n│ RIB     │ 2 │ 0  │ 0 │\n│ CCP     │ 2 │ 0  │ 0 │\n│ CARD    │ 2 │ 0  │ 0 │\n│ EMAIL   │ 2 │ 0  │ 0 │\n│ NIN     │ 2 │ 0  │ 0 │\n│ ACCOUNT │ 2 │ 0  │ 0 │\n│ NIF     │ 2 │ 0  │ 0 │\n│ ADDRESS │ 2 │ 0  │ 0 │\n│ DOB     │ 3 │ 0  │ 0 │\n│ LONG    │ 0 │ 1  │ 0 │\n└─────────┴───┴────┴───┘\n"
+    },
+    {
+      "command": "node tools/product_test.cjs",
+      "exit_code": 0,
+      "seconds": 1.311,
+      "output": "PASS Cumulative disclosure requires fresh review, retains metadata only and enforces session capacity\nPASS Exact local calculations and ratios\nPASS Decimal comma, Arabic digits, half-away rounding and negative headroom\nPASS Monthly and annual normalization preserves financial relationships\nPASS Reject missing/zero/mixed currency/unsupported period/ambiguous decimals\nPASS Select derived indicators only after mandatory schema and integrity checks\nPASS Changed amount/currency/date, extra identity and missing required facts fail integrity\nPASS Complaint selectively discloses only authorized exact transaction facts\nPASS Internal reporting uses generalization with local reviewer restrictions\nPASS Unknown purpose, recipient, role, document context and secret never disclose\nPASS Provider failure and invalid responses fail closed without model fallback\nPASS Explicit duration integrity and identifier-like amounts cannot bypass a task schema\nPASS Unicode adapter rejects surrogate splits, overlaps, NaN and non-UTF16 contracts\nPASS Passport excludes originals and mappings; fingerprint detects output changes\nProduct checks: 14\n"
+    },
+    {
+      "command": "node tools/protection_test.cjs",
+      "exit_code": 0,
+      "seconds": 0.523,
+      "output": "PASS policy aliases, suppression, roles, task fields, residual checks and context\n"
+    },
+    {
+      "command": "node tools/policy_test.cjs",
+      "exit_code": 0,
+      "seconds": 0.165,
+      "output": "PASS policy: schema, deny precedence, fields, Arabic digits, ambiguity, residual grammar, prompt injection\n"
+    },
+    {
+      "command": "node tools/contracts_test.cjs",
+      "exit_code": 0,
+      "seconds": 0.207,
+      "output": "PASS span round trips, surrogate/combining/RTL offsets, nonoverlap, token collision/repeats, scope reset and Guard input limits\n"
+    },
+    {
+      "command": "node guard/consent_test.cjs",
+      "exit_code": 0,
+      "seconds": 0.291,
+      "output": "PASS clipboard monitoring requires consent and revocation invalidates review\nPASS approval requires review in main process\nPASS review then approve writes exactly the approved text once\nPASS changed clipboard rejects stale approval\nPASS no asynchronous gap in clipboard compare and write\nPASS dismiss invalidates reviewed approval\nPASS reject foreign frames and malformed IPC IDs\nPASS reject residual content in clipboard IPC\nPASS explicit manual copy remains available\n"
+    },
+    {
+      "command": "node gateway/test.cjs",
+      "exit_code": 0,
+      "seconds": 1.387,
+      "output": "PASS local token vault, API auth, role, origin and schema\nPASS shared engine, policy, authenticated restore, deny and clear\n"
+    },
+    {
+      "command": "node tools/browser_test.cjs",
+      "exit_code": 0,
+      "seconds": 32.667,
+      "output": "Browser 159.0.8154.58\nPASS Standalone offline HTML loads with neural model\nPASS web baseline, corrections, XSS, mobile and report\nPASS SATR2 security and six quality checks\nPASS structured export binds review, blocks secrets and preserves original offsets\nPASS Guard two-stage consent, cancel, unsupported and multi-file\nPASS Guard cancellation during asynchronous file read\nPASS Guard newer selection invalidates older async read; drops never auto-attach\nPASS Banking policy, JSON, consent, session isolation and blocked exports\nPASS Guard editor checks edited output and clears local responses\n"
+    },
+    {
+      "command": "node tools/product_browser.cjs",
+      "exit_code": 0,
+      "seconds": 45.626,
+      "output": "PASS Platform launches on localhost with Workspace preserved\nPASS Reconciliation required before Nexus calculation\nPASS Nexus computes, evaluates five strategies and retains required ratios only\nPASS Single-use approval exports reviewed JSON, not source or mappings\nPASS Repeated export requires cumulative review and revoking it cancels approval\nPASS Worksheet change cancels approval and clears passport/output\nPASS Expired approval cannot download even before the expiry timer runs\nPASS Mixed currencies and zero income block disclosure\nPASS Passport is bound to output and excludes originals\nPASS Arabic RTL and French interfaces keep output values unchanged\nPASS Document change clears the financial worksheet and stale approval\nPASS Complaint export preserves authorized amount, currency and exact date\nPASS Internal report blocks external disclosure then permits local generalization\nPASS SATR Lab shows measured candidate utility without invented AI scores\nPASS No browser persistence, external requests or runtime errors\nPASS Session metadata survives document changes and Workspace clear erases it\nPASS Standalone offline HTML runs Nexus without a server\nPASS Workspace detector exceptions clear prior output and block all export paths\nProduct browser checks: 18\n"
+    },
+    {
+      "command": "python tools/package_check.py",
+      "exit_code": 0,
+      "seconds": 0.26,
+      "output": "PASS generated script hashes, no-egress CSP, headers, offline ZIP and Guard source consistency\n"
+    }
+  ],
+  "member_a_files_unchanged": true,
+  "member_a_files_checked": 24
+}

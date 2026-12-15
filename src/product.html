@@ -1,0 +1,39 @@
+<section id=nexus hidden aria-labelledby=nexusTitle>
+ <div class="product-hero"><div><span class=eyebrow>QADR / NEXUS</span><h1 id=nexusTitle data-t=nexusTitle></h1><p data-t=nexusIntro></p></div><span class=offline-chip data-t=offline></span></div>
+ <div class="product-steps"><span data-t=step1></span><span data-t=step2></span><span data-t=step3></span></div>
+ <div class=product-grid>
+  <article class=panel><h2 data-t=context></h2><p data-t=contextNote></p>
+   <div class=form-grid id=nexusContext>
+    <label><span data-t=purpose></span><select id=nxPurpose><option value=financing data-t=financing></option><option value=repayment data-t=repayment></option><option value=complaint data-t=complaint></option><option value=internal_report data-t=internal_report></option></select></label>
+    <label><span data-t=documentType></span><select id=nxDocument><option value=financing data-t=financing></option><option value=complaint data-t=complaint></option><option value=internal_report data-t=internal_report></option></select></label>
+    <label><span data-t=role></span><select id=nxRole><option value=analyst data-t=analyst></option><option value=employee data-t=employee></option><option value=reviewer data-t=reviewer></option><option value=compliance data-t=complianceRole></option><option value=administrator data-t=administrator></option></select></label>
+    <label><span data-t=institution></span><select id=nxInstitution><option value=standard data-t=standardPolicy></option><option value=local_only data-t=localPolicy></option><option value=dual_review data-t=reviewerPolicy></option></select></label>
+    <label><span data-t=destination></span><select id=nxDestination><option value=external_ai data-t=external></option><option value=local_model data-t=local></option></select></label>
+   </div><p class=note data-t=recipientNote></p>
+   <div class=group><button id=nxDemo data-t=demo class=mini></button><button id=nxComplaintDemo data-t=complaintDemo class=mini></button></div>
+   <h2 data-t=worksheet></h2><p data-t=worksheetNote></p>
+   <div id=nxFinancial class=financial-form></div>
+   <label id=nxDurationRow hidden><span data-t=duration_months></span><input id=nxDuration type=number min=1 max=600 step=1 autocomplete=off></label>
+   <div id=nxTransaction class=form-grid hidden>
+    <label><span data-t=operation></span><select id=nxOperation><option value=transfer data-t=transfer></option><option value=withdrawal data-t=withdrawal></option><option value=deposit data-t=deposit></option><option value=financing data-t=financing></option></select></label>
+    <label><span data-t=amount></span><input id=nxAmount inputmode=decimal autocomplete=off></label>
+    <label><span data-t=currency></span><select id=nxCurrency><option>DZD</option><option>EUR</option><option>USD</option></select></label>
+    <label><span data-t=date></span><input id=nxDate type=date autocomplete=off></label>
+   </div>
+   <label class=consent><input id=nxReconciled type=checkbox><span data-t=reconcile></span></label>
+   <button id=nxRun class=primary data-t=compute></button><p id=nxStatus role=status aria-live=polite></p>
+  </article>
+  <div><article class="panel product-results"><h2 data-t=localComputing></h2><p data-t=localOnly></p><div id=nxIndicators class=metric-grid></div><p class=note data-t=arithmeticOnly></p></article>
+   <article class="panel product-results"><h2 data-t=protectedOutput></h2><p id=nxDecision></p><details><summary data-t=requestTitle></summary><p data-t=requestNote></p><select id=nxRequestField aria-label="Requested field"></select><button id=nxRequest data-t=requestField></button><pre id=nxRequestView class=policy-output dir=ltr></pre><button id=nxRequestApprove data-t=approveRequest></button><button id=nxRequestCancel data-t=cancelRequest></button></details><h3 data-t=progressive></h3><p data-t=progressiveNote></p><p id=nxProgress role=status></p><button id=nxReveal disabled data-t=revealNext></button><pre id=nxOutput class=policy-output dir=ltr></pre><p id=nxMosaic role=status></p><label class=consent id=nxMosaicConsent hidden><input type=checkbox id=nxMosaicAck><span data-t=mosaicAcknowledge></span></label><label class=consent><input type=checkbox id=nxApprove disabled><span data-t=approve></span></label><button id=nxExport disabled class=primary data-t=export></button><p class=note data-t=expires></p></article>
+  </div>
+ </div>
+ <article class=panel><h2 data-t=optimizer></h2><p data-t=optimizerNote></p><div class=scroll><table><thead><tr><th data-t=strategy></th><th data-t=policyResult></th><th data-t=utility></th><th data-t=disclosure></th><th data-t=reason></th></tr></thead><tbody id=nxCandidates></tbody></table></div><p id=nxTiming class=note></p></article>
+</section>
+<section id=trust hidden aria-labelledby=trustTitle>
+ <div class=product-hero><div><span class=eyebrow>QADR / TRUST</span><h1 id=trustTitle data-t=trustTitle></h1><p data-t=trustIntro></p></div></div>
+ <div class=product-grid><article class=panel><h2 data-t=passport></h2><p data-t=passportNote></p><button id=nxPassport disabled data-t=passportExport></button><div id=passportSummary></div><pre id=passportView class=policy-output dir=ltr></pre></article>
+ <article class=panel><h2 data-t=router></h2><p id=routerState role=status></p><p data-t=routerNote></p><h2 data-t=redTeam></h2><p data-t=redTeamNote></p><div id=trustRisk></div></article></div>
+ <article class=panel><h2 data-t=mosaicTitle></h2><p data-t=mosaicNote></p><div id=mosaicSummary></div><pre id=mosaicView class=policy-output dir=ltr></pre></article>
+ <article class=panel><h2 data-t=compliance></h2><p data-t=complianceNote></p><div class=scroll><table><thead><tr><th data-t=requirement></th><th data-t=control></th><th data-t=evidence></th><th data-t=gap></th></tr></thead><tbody id=complianceRows></tbody></table></div></article>
+ <p class=note data-t=notCertification></p>
+</section>

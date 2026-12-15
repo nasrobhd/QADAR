@@ -1,23 +1,25 @@
 const {app,BrowserWindow,clipboard,ipcMain,session}=require('electron')
 const {join}=require('node:path')
 const {createHash}=require('node:crypto')
-const {guardScan,summary}=require('./local.cjs')
+const {guardScan,summary,checkClipboardOutput}=require('./local.cjs')
 const fingerprint=s=>createHash('sha256').update(s).digest('hex')
-let win,last='',pending=0,sequence=0,interval
+let win,last='',pending=0,reviewed=0,sequence=0,interval,monitoring=false
+const validId=id=>Number.isSafeInteger(id)&&id>=0
 function broadcast(data){
  if(win&&!win.isDestroyed())win.webContents.send('alert',data)
 }
-async function poll(){
- const text=await clipboard.readText(),hash=fingerprint(text)
+function poll(){
+ if(!monitoring)return
+ const text=clipboard.readText(),hash=fingerprint(text)
  if(hash===last||!win||win.isDestroyed())return
- last=hash;pending=0;broadcast(null)
+ last=hash;pending=0;reviewed=0;broadcast(null)
  if(!text.trim())return
  let valid=true,message
  try{
   const r=guardScan(text)
   if(!r.hits.length&&r.out===text)return
   message=summary(r)
- }catch(e){valid=false;message='Text exceeds supported limits. Review it manually.'}
+ }catch(e){valid=false;message='Clipboard review blocked by policy or input limits.'}
  pending=++sequence
  broadcast({id:pending,valid,message})
  if(win.isMinimized())win.restore()
@@ -35,19 +37,28 @@ else{
   win.webContents.on('will-navigate',e=>e.preventDefault())
   win.on('focus',()=>win.flashFrame(false))
   win.on('closed',()=>{clearInterval(interval);win=null;app.quit()})
-  ipcMain.handle('review',async (e,id)=>{
-   if(!own(e)||!id||pending!==id)return null
-   const s=await clipboard.readText()
+  ipcMain.handle('monitor',(e,enabled)=>{
+   if(!own(e)||typeof enabled!=='boolean')return false
+   monitoring=enabled;last='';pending=0;reviewed=0;broadcast(null)
+   if(enabled)try{poll()}catch{monitoring=false;return false}
+   return true
+  })
+  ipcMain.handle('review',(e,id)=>{
+   if(!own(e)||!validId(id)||!id||pending!==id)return null
+   const s=clipboard.readText()
    if(fingerprint(s)!==last){poll();return null}
-   try{return guardScan(s)}catch{return null}
+   try{const result=guardScan(s);reviewed=id;return result}catch{return null}
   })
-  ipcMain.on('dismiss',(e,id)=>{if(own(e)&&pending===id){pending=0;broadcast(null)}})
-  ipcMain.handle('copy',async (e,s,id)=>{
-   if(!own(e)||typeof s!=='string'||!s.trim()||s.length>150000)return false
-   if(id&&(fingerprint(await clipboard.readText())!==last||id!==pending)){poll();return false}
-   await clipboard.writeText(s);last=fingerprint(s);pending=0;broadcast(null);return true
+  ipcMain.on('dismiss',(e,id)=>{if(own(e)&&validId(id)&&pending===id){pending=0;reviewed=0;broadcast(null)}})
+  ipcMain.handle('copy',(e,s,id)=>{
+   if(!own(e)||!validId(id)||typeof s!=='string'||!s.trim()||s.length>12000)return false
+   try{if(!checkClipboardOutput(s))return false}catch{return false}
+   if(id&&(id!==pending||id!==reviewed||fingerprint(clipboard.readText())!==last)){poll();return false}
+   // Electron's APIs are synchronous. Do not yield between comparison and write.
+   // The OS clipboard still has no atomic compare-and-swap guarantee.
+   clipboard.writeText(s);last=fingerprint(s);pending=0;reviewed=0;broadcast(null);return true
   })
-  win.webContents.once('did-finish-load',()=>{const tick=()=>poll().catch(()=>broadcast({id:-1,valid:false,message:'Clipboard unavailable. Retrying…'}));tick();interval=setInterval(tick,600)})
+  win.webContents.once('did-finish-load',()=>{const tick=()=>{try{poll()}catch{pending=0;reviewed=0;broadcast({id:-1,valid:false,message:'Clipboard unavailable. Retrying…'})}};tick();interval=setInterval(tick,600)})
   win.loadFile(join(__dirname,'guard.html'))
  })
 }

@@ -5,15 +5,24 @@ let raw='',manual=[],result
 const sample=$('sample'),src=$('src'),dest=$('dest'),dialog=$('dialog'),input=$('input')
 samples.forEach(([name],i)=>sample.add(new Option(name,i)))
 sample.add(new Option('Custom document','custom',false,false));sample.lastChild.disabled=true
+let allowLocalExport=false
 function render(){
- result=scan(raw,$('mode').value,manual,kept)
+ allowLocalExport=false
+ try {result=$('mode').value==='advanced'?SatrAdvanced.scan(raw,manual,kept,typeof SatrProvider!=='undefined'?SatrProvider.predictions(raw):undefined):scan(raw,$('mode').value,manual,kept)}
+ catch {
+  result={hits:[],unique:0,out:''};src.textContent=raw;dest.textContent='Detection unavailable. Export blocked.'
+  for(const id of ['copy','save','seal','policyExport','policyReviewed','policyDownload','privacyApproved','scopeTokens'])$(id).disabled=true
+  for(const id of ['policyPreview','privacyOutput','restoredResponse','legend','items','typeReport','compare'])$(id).replaceChildren()
+  $('stats').textContent='DETECTOR_UNAVAILABLE';$('localExportStatus').textContent='Detection unavailable. Export blocked.'
+  document.dispatchEvent(new Event('satr-detection-failed'));return
+ }
  let {hits,unique}=result,pos=0,counts={}
  src.replaceChildren();dest.replaceChildren()
  for(let el of [src,dest]){el.lang=/^[^a-zA-Z]*[\u0600-\u06ff]/.test(raw)?'ar':'fr';el.dir=el.lang==='ar'?'rtl':'ltr'}
  for(let h of hits){
  counts[h.t]=(counts[h.t]||0)+1
  for(let el of [src,dest]){
- let m=document.createElement('mark');m.className=h.t;m.title=types[h.t]+' · '+h.why
+ let m=document.createElement('mark');m.className=h.t;m.tabIndex=0;m.setAttribute('role','button');m.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();m.click()}};m.title=(types[h.t]||h.t)+' · '+h.why
  m.textContent=el===src?raw.slice(h.a,h.b):h.token
  m.onclick=()=>{
   if(!getSelection().isCollapsed)return
@@ -31,9 +40,28 @@ function render(){
  $('count').textContent=raw.length+' characters'
  $('stats').textContent=hits.length+' detections · '+unique+' unique'
  $('repeats').textContent=(hits.length-unique)+((hits.length-unique)===1?' repeated mention':' repeated mentions')
- $('legend').innerHTML=Object.entries(counts).map(([t,n])=>'<span class="tag '+t+'">'+types[t]+'<b>'+n+'</b></span>').join('')||'No matches. Check the document manually.'
+ const legend=$('legend'),table=document.createElement('table')
+ legend.replaceChildren()
+ if(!hits.length)legend.textContent='No matches. Check the document manually.'
+ for(const [t,n] of Object.entries(counts)){
+  const tag=document.createElement('span'),b=document.createElement('b')
+  tag.className='tag '+t;b.textContent=n;tag.append(types[t]||t,b);legend.append(tag)
+ }
  $('log').hidden=!hits.length
- $('items').innerHTML='<table><tr><th>Token</th><th>Source offset</th><th>Reason</th><th>Correction</th></tr>'+hits.map(h=>'<tr><td>'+h.token+'</td><td>'+h.a+'–'+h.b+'</td><td>'+h.why+'</td><td><button class=mini>'+(h.t==='MANUAL'?'Remove mask':'Keep visible')+'</button></td></tr>').join('')+'</table>'
+ const heading=table.insertRow()
+ for(const caption of ['Token','Source offset','Reason','Correction']){
+  const th=document.createElement('th');th.textContent=caption;heading.append(th)
+ }
+ for(const h of hits){
+  const row=table.insertRow(),btn=document.createElement('button')
+  row.insertCell().textContent=h.token
+  row.insertCell().textContent=h.a+'–'+h.b
+  row.insertCell().textContent=h.why+(h.sources?' · '+h.sources.join(' + ')+' · signal '+h.confidence.toFixed(2):'')
+  btn.className='mini';btn.disabled=h.t==='SECRET'
+  btn.textContent=h.t==='SECRET'?'Required':h.t==='MANUAL'?'Remove mask':'Keep visible'
+  row.insertCell().append(btn)
+ }
+ $('items').replaceChildren(table)
  $('items').querySelectorAll('button').forEach((btn,i)=>btn.onclick=()=>{
   let h=hits[i]
   snapshot()
@@ -42,9 +70,10 @@ function render(){
   render()
  })
  updateReview(counts)
- for(let id of ['copy','save','mask'])$(id).disabled=!raw
+ document.dispatchEvent(new Event('satr-document-rendered'))
+ $('mask').disabled=!raw
 }
-function loadDoc(s){raw=s;resetReview();render();src.scrollTop=dest.scrollTop=0}
+function loadDoc(s){if(raw!==s&&typeof SatrProvider!=='undefined')SatrProvider.clear();raw=s;resetReview();render();src.scrollTop=dest.scrollTop=0}
 sample.onchange=()=>loadDoc(parse(samples[+sample.value][1]).raw)
 sample.onchange()
 $('mode').onchange=()=>{kept.clear();historyStack=[];render()}
@@ -52,13 +81,13 @@ $('clear').onclick=()=>{sample.value='custom';loadDoc('')}
 $('paste').onclick=()=>{input.value='';dialog.showModal();input.focus()}
 $('edit').onclick=()=>{input.value=raw;dialog.showModal();input.focus()}
 $('cancel').onclick=()=>dialog.close()
-dialog.onclose=()=>{importId++;input.value='';$('file').value='';$('form').querySelector('.primary').disabled=false;$('importInfo').textContent='Or paste the document below.'}
+dialog.onclose=()=>{importId++;importController?.abort();input.value='';$('file').value='';$('form').querySelector('.primary').disabled=false;$('importInfo').textContent='Or paste the document below.'}
 $('file').onchange=e=>importText(e.target.files[0])
 $('drop').ondragover=e=>e.preventDefault()
 $('drop').ondrop=e=>{e.preventDefault();importText(e.dataTransfer.files[0])}
-$('undo').onclick=()=>{let state=historyStack.pop();manual=state.manual;kept=state.kept;render()}
-$('restore').onclick=()=>{snapshot();manual=[];kept.clear();render()}
-$('form').onsubmit=e=>{e.preventDefault();if(!input.value.trim()||input.value.length>12000)return alert('Enter 1–12,000 characters.');sample.value='custom';loadDoc(input.value.replace(/[\u200B\u202A-\u202E\u2066-\u2069\uFEFF]/g,''));dialog.close()}
+$('undo').onclick=()=>{let state=historyStack.pop();manual=state.manual;kept=state.kept;classifications=state.classifications||new Map();render()}
+$('restore').onclick=()=>{snapshot();manual=[];kept.clear();classifications.clear();render()}
+$('form').onsubmit=e=>{e.preventDefault();if(!input.value.trim()||input.value.length>12000)return alert('Enter 1–12,000 characters.');sample.value='custom';loadDoc(input.value);dialog.close()}
 $('mask').onmousedown=e=>e.preventDefault()
 $('mask').onclick=()=>{
  let sel=getSelection(),v=sel.toString().trim()
@@ -71,8 +100,8 @@ $('mask').onclick=()=>{
  if(!n)return alert('Select text outside an existing highlight.')
  render()
 }
-$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(result.out);let b=$('copy').lastChild;b.textContent='Copied';setTimeout(()=>b.textContent='Copy',1500)}catch{alert('Clipboard unavailable. Use Export instead.')}}
-$('save').onclick=()=>download(result.out,'satr-protected.txt')
+$('copy').onclick=async()=>{if(!allowLocalExport)return;try{await navigator.clipboard.writeText(result.out);let b=$('copy').lastChild;b.textContent='Copied';setTimeout(()=>b.textContent='Copy',1500)}catch{alert('Clipboard unavailable. Use Export instead.')}}
+$('save').onclick=()=>allowLocalExport&&download(result.out,'satr-protected.txt')
 function pct(a,b){return b?(100*a/b).toFixed(1)+'%':'—'}
 function metrics([tp,fp,fn]){return [tp,fp,fn,pct(tp,tp+fp),pct(tp,tp+fn)]}
 function table(head,rows){return '<div class=scroll><table><tr>'+head.map(x=>'<th>'+x+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</table></div>'}

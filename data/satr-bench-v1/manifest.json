@@ -1,0 +1,119 @@
+{
+  "seed": 20261214,
+  "files": {
+    "train.jsonl": {
+      "rows": 320,
+      "sha256": "08b66abc6e56df24e6a4e870f35ca1805f6aaf96d01daad387a45491af2f4088"
+    },
+    "dev.jsonl": {
+      "rows": 80,
+      "sha256": "03b3185aa944b2472309d32e600b70134266ea721240fd10d2cd99731231108b"
+    },
+    "test.jsonl": {
+      "rows": 160,
+      "sha256": "300455dee628f15c918bdf6355ecef38c8e82f8f37826f00004e6e0fcb080829"
+    },
+    "challenge.jsonl": {
+      "rows": 80,
+      "sha256": "bcec3e1a41e6e19a4b2a0887e848baa7dcb439366914603351092d9a1bb32a4d"
+    }
+  },
+  "entity_counts": {
+    "train": {
+      "PERSON": 387,
+      "ADDRESS": 41,
+      "PHONE": 41,
+      "EMAIL": 41,
+      "DOB": 42,
+      "ACCOUNT": 42,
+      "CARD": 42,
+      "RIB": 42,
+      "RIP": 42,
+      "CCP": 42,
+      "NIF": 42,
+      "NIN": 42,
+      "NIS": 42,
+      "RC": 41,
+      "PASSPORT": 41,
+      "CUSTOMER_ID": 41,
+      "CONTRACT_ID": 41,
+      "ORG": 41,
+      "IBAN": 41,
+      "CNAS": 41,
+      "CASNOS": 41,
+      "SECRET": 41
+    },
+    "dev": {
+      "PERSON": 96,
+      "ADDRESS": 10,
+      "PHONE": 10,
+      "EMAIL": 10,
+      "DOB": 11,
+      "ACCOUNT": 11,
+      "CARD": 11,
+      "RIB": 11,
+      "RIP": 11,
+      "CCP": 11,
+      "NIF": 10,
+      "NIN": 10,
+      "NIS": 10,
+      "RC": 10,
+      "PASSPORT": 10,
+      "CUSTOMER_ID": 10,
+      "CONTRACT_ID": 10,
+      "ORG": 10,
+      "IBAN": 10,
+      "CNAS": 10,
+      "CASNOS": 10,
+      "SECRET": 10
+    },
+    "test": {
+      "PERSON": 194,
+      "ADDRESS": 20,
+      "PHONE": 20,
+      "EMAIL": 20,
+      "DOB": 21,
+      "ACCOUNT": 21,
+      "CARD": 21,
+      "RIB": 21,
+      "RIP": 21,
+      "CCP": 21,
+      "NIF": 21,
+      "NIN": 21,
+      "NIS": 21,
+      "RC": 21,
+      "PASSPORT": 21,
+      "CUSTOMER_ID": 21,
+      "CONTRACT_ID": 21,
+      "ORG": 21,
+      "IBAN": 21,
+      "CNAS": 20,
+      "CASNOS": 20,
+      "SECRET": 20
+    },
+    "challenge": {
+      "PERSON": 96,
+      "ADDRESS": 10,
+      "PHONE": 10,
+      "EMAIL": 10,
+      "DOB": 11,
+      "ACCOUNT": 11,
+      "CARD": 11,
+      "RIB": 11,
+      "RIP": 11,
+      "CCP": 11,
+      "NIF": 10,
+      "NIN": 10,
+      "NIS": 10,
+      "RC": 10,
+      "PASSPORT": 10,
+      "CUSTOMER_ID": 10,
+      "CONTRACT_ID": 10,
+      "ORG": 10,
+      "IBAN": 10,
+      "CNAS": 10,
+      "CASNOS": 10,
+      "SECRET": 10
+    }
+  }
+}

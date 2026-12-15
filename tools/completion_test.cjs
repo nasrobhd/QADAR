@@ -1,0 +1,37 @@
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict'),crypto=require('node:crypto').webcrypto
+const files=[...JSON.parse(fs.readFileSync('src/engine-bundle.json')),'provider.js','model-runtime.js','nexus.js','inspection.js','lab.js','requests.js','disclosure.js']
+const api=vm.runInNewContext(files.map(f=>fs.readFileSync('src/'+f,'utf8')).join('\n')+'\n;({provider:SatrProvider,runtime:SatrModelRuntime,nexus:SatrNexus,inspection:SatrInspection,lab:SatrLab,requests:SatrRequests,disclosure:SatrDisclosure})',{atob,crypto,performance,TextEncoder,Uint8Array,setTimeout,clearTimeout})
+const facts={...Object.fromEntries(['income','debt','expenses','proposed'].map((k,i)=>[k,{amount:['120000','30000','40000','10000'][i],currency:'DZD',period:'monthly'}])),duration_months:'36'}
+const context={purpose:'financing',documentType:'financing',role:'analyst',destination:'external_ai',recipient:'approved-provider-demo',institution:'standard'}
+const optimize=(extra={},f=facts)=>api.nexus.optimize({raw:'Fictional financing. Email: example@example.invalid',facts:f,context:{...context,...extra}})
+let checks=0
+async function test(name,fn){await fn();checks++;console.log('PASS '+name)}
+;(async()=>{
+ await test('Import actual existing evaluation without retaining record-level data',()=>{const result=api.lab.parse(fs.readFileSync('evaluation/benchmark.json','utf8'));assert.ok(result.runs.length);assert.ok(!JSON.stringify(result).includes('train-0000'));assert.ok(!Object.hasOwn(result.runs[0],'errors'));const second=api.lab.parse(fs.readFileSync('evaluation/benchmark.json','utf8'));assert.equal(api.lab.comparable(result,second),true)})
+ await test('Reject inconsistent metrics and unsupported aggregate input',()=>{const report=JSON.parse(fs.readFileSync('evaluation/benchmark.json'));report.runs[0].metrics.precision=.999;assert.throws(()=>api.lab.parse(JSON.stringify(report)),/LAB_INCONSISTENT/);for(const s of ['null','{"runs":[]}','{"schema_version":2,"runs":[{"text":"secret"}]}'])assert.throws(()=>api.lab.parse(s));assert.throws(()=>api.lab.parse(' '.repeat(2000001)),/LAB_LIMIT/)})
+ await test('Institutional policy and role restrictions execute before disclosure',()=>{assert.equal(optimize({institution:'local_only'}).selected,null);assert.equal(optimize({institution:'dual_review'}).selected,null);assert.equal(optimize({role:'administrator'}).selected,null);assert.ok(optimize({institution:'dual_review',role:'compliance'}).selected);assert.equal(optimize({institution:'unknown'}).selected,null)})
+ await test('Authorized repayment duration remains exact and mandatory',()=>{const r=optimize({purpose:'repayment'});assert.equal(r.selected.payload.duration_months,36);assert.equal(r.selected.payload.projected_debt_ratio_pct,'33.33');for(const duration_months of ['0','601','36.5',''])assert.equal(optimize({purpose:'repayment'},{...facts,duration_months}).selected,null);assert.equal(api.nexus.integrity({...r.selected.payload,duration_months:37},facts,'repayment').passed,false)})
+ await test('Structured local requests reject prohibited fields and stale context',()=>{const session=api.requests.createSession(),r=optimize();assert.throws(()=>session.issue(r,['income'],'binding',1));const req=session.issue(r,['debt_ratio_pct'],'binding',1);assert.equal(req.recipient,context.recipient);assert.ok(!JSON.stringify(req).includes('120000'));assert.throws(()=>session.approve('changed'));session.issue(r,['debt_ratio_pct'],'binding',1);assert.equal(session.approve('binding')[0],'debt_ratio_pct');assert.throws(()=>session.approve('binding'));session.issue(r,['debt_ratio_pct'],'binding',1);session.clear();assert.throws(()=>session.approve('binding'))})
+ await test('Inspection blocks unauthorized financial fields and mapping exposure',()=>{const r=optimize();const inspect=payload=>api.inspection.inspect({text:JSON.stringify(payload),payload,purpose:'financing',facts,context});assert.equal(inspect(r.selected.payload).blocked,false);assert.equal(inspect({...r.selected.payload,income:'120000'}).blocked,true);assert.ok(inspect({...r.selected.payload,mapping:{}}).findings.some(f=>f.code==='MAPPING_EXPOSURE'));assert.equal(api.inspection.inspect({text:'Email: example@example.invalid'}).blocked,true)})
+ await test('Mosaic groups repeated exports without original values',()=>{const session=api.disclosure.createSession(),r=optimize();session.record(r);session.record(r,true);const s=session.snapshot();assert.equal(s.history.length,2);assert.equal(s.groups[0].exposures.debt_ratio_pct,2);assert.ok(!JSON.stringify(s).includes('120000'));s.history[0].fields.push('email');assert.ok(!session.snapshot().history[0].fields.includes('email'))})
+ await test('Provider unavailable selection fails closed across protection and Nexus',()=>{api.provider.select('satr-ner-dz');assert.throws(()=>api.provider.detect('Fictional text'));assert.equal(optimize().selected,null);api.provider.select('embedded');assert.ok(optimize().selected)})
+ await test('Verified artifacts, tokenizer handoff, Unicode conversion and provider failure',async()=>{
+  const bytes=new Uint8Array([1,2,3]),hash=Buffer.from(await crypto.subtle.digest('SHA-256',bytes)).toString('hex')
+  const manifest={id:'fixture',version:'fixture/2',runtime:'onnx',offsetUnit:'codepoint',labels:['O','B-PERSON'],artifacts:{model:hash,tokenizer:hash}}
+  await assert.rejects(()=>api.provider.register({...manifest,artifacts:{...manifest.artifacts,model:'0'.repeat(64)}},{model:bytes,tokenizer:bytes},{load(){},infer(){}}),/MODEL_HASH/)
+  let fail=false
+  await api.provider.register(manifest,{model:bytes,tokenizer:bytes},{load({tokenizer}){assert.equal(tokenizer.length,3);return {}},infer(){if(fail)throw Error('private runtime detail');return {status:'ready',engineVersion:'fixture/2',offsetUnit:'codepoint',entities:[{type:'PERSON',start:2,end:6,score:.9,source:'fixture'}]}}})
+  api.provider.select('fixture');await api.provider.prepare('😀 Test');const h=api.provider.predictions('😀 Test')[0];assert.equal(h.start,3);assert.equal(h.end,7);assert.throws(()=>api.provider.predictions('changed'))
+  fail=true;await assert.rejects(()=>api.provider.prepare('😀 Test'),/DETECTOR_UNAVAILABLE/);assert.equal(api.provider.status,'failed');assert.throws(()=>api.provider.predictions('😀 Test'));api.provider.select('embedded')
+ })
+ await test('ONNX adapter handles verified tokenizer offsets and rejects truncation',async()=>{
+  let truncated=false
+  const ort={Tensor:class {constructor(type,data,dims){this.type=type;this.data=data;this.dims=dims}},InferenceSession:{async create(){return {inputNames:['input_ids'],async run(feeds){assert.equal(feeds.input_ids.data.length,3);return {logits:{dims:[1,3,3],data:new Float32Array([9,0,0,0,9,0,0,0,9])}}}}}}}
+  const runtime=api.runtime.onnx(ort,()=>({encode(){return {truncated,inputs:{input_ids:[0,1,2]},offsets:[[0,0],[0,3],[4,7]]}}}))
+  const manifest={version:'onnx-fixture',offsetUnit:'utf16',labels:['O','B-PERSON','I-PERSON']}
+  const handle=await runtime.load({manifest,model:new Uint8Array([1]),tokenizer:new Uint8Array([2])}),r=await runtime.infer({handle,text:'Ada Doe',manifest})
+  api.provider.validate('Ada Doe',r);assert.equal(r.entities.length,1);assert.equal(r.entities[0].end,7)
+  truncated=true;await assert.rejects(()=>runtime.infer({handle,text:'Ada Doe',manifest}),/TOKEN_LIMIT/)
+ })
+ console.log('Completion core checks: '+checks)
+})().catch(e=>{console.error(e);process.exitCode=1})

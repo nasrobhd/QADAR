@@ -1,0 +1,82 @@
+{
+  "measuredAt": "2026-12-15T00:48:07.996Z",
+  "scope": "One fictional financing worksheet; deterministic task fidelity, not model accuracy or generalization",
+  "policy": "nexus-policy/1",
+  "requiredFacts": 4,
+  "selected": "derived_indicators",
+  "protectedFacts": {
+    "debt_ratio_pct": "25.00",
+    "expense_ratio_pct": "33.33",
+    "remaining_ratio_pct": "41.67",
+    "projected_debt_ratio_pct": "33.33"
+  },
+  "candidates": [
+    {
+      "strategy": "pseudonymization",
+      "eligible": false,
+      "integrity": {
+        "passed": false,
+        "correct": 0,
+        "required": 4,
+        "extra": 1,
+        "reason": "PROHIBITED_FIELDS"
+      },
+      "disclosureCost": 8,
+      "fields": 1
+    },
+    {
+      "strategy": "redaction",
+      "eligible": false,
+      "integrity": {
+        "passed": false,
+        "correct": 0,
+        "required": 4,
+        "extra": 0,
+        "reason": "FINANCIAL_INTEGRITY"
+      },
+      "disclosureCost": 0,
+      "fields": 0
+    },
+    {
+      "strategy": "generalization",
+      "eligible": false,
+      "integrity": {
+        "passed": false,
+        "correct": 0,
+        "required": 4,
+        "extra": 1,
+        "reason": "PROHIBITED_FIELDS"
+      },
+      "disclosureCost": 1,
+      "fields": 1
+    },
+    {
+      "strategy": "selective_disclosure",
+      "eligible": false,
+      "integrity": {
+        "passed": false,
+        "correct": 0,
+        "required": 4,
+        "extra": 2,
+        "reason": "PROHIBITED_FIELDS"
+      },
+      "disclosureCost": 4,
+      "fields": 2
+    },
+    {
+      "strategy": "derived_indicators",
+      "eligible": true,
+      "integrity": {
+        "passed": true,
+        "correct": 4,
+        "required": 4,
+        "extra": 0,
+        "reason": "INTEGRITY_PASSED"
+      },
+      "disclosureCost": 2,
+      "fields": 4
+    }
+  ],
+  "latencyMs": 4.710100000000011,
+  "checks": 14
+}

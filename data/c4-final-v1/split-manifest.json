@@ -1,0 +1,16 @@
+{
+  "training": [
+    "data/families-v2/train.jsonl"
+  ],
+  "development": [
+    "data/families-v2/dev.jsonl"
+  ],
+  "final": [
+    "data/c4-final-v1/test.jsonl"
+  ],
+  "historical": [
+    "data/satr-bench-v1",
+    "data/blind-candidate-v1"
+  ],
+  "training_note": "No retraining on final data. Embedded neural training uses separate generated phrases."
+}

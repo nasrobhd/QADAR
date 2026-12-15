@@ -1,10 +1,40 @@
 {
- "manifest_version":3,
- "icons":{"128":"icon.png"},
- "name":"Satr Guard • حماية النصوص",
- "description":"Review sensitive French and Arabic text before pasting or attaching it to supported AI chats. Runs locally.",
- "version":"1.0.0",
- "action":{"default_popup":"guard.html","default_title":"Satr Guard"},
- "content_scripts":[{"matches":["https://claude.ai/*","https://chatgpt.com/*","https://gemini.google.com/*","https://copilot.microsoft.com/*","https://chat.deepseek.com/*","https://www.perplexity.ai/*"],"js":["engine.js","word.js","common.js","protect.js"],"run_at":"document_start"}],
- "content_security_policy":{"extension_pages":"default-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"}
+  "manifest_version": 3,
+  "icons": {
+    "128": "icon.png"
+  },
+  "name": "QADR Guard • حماية النصوص",
+  "description": "Review sensitive French and Arabic text before pasting or attaching it to supported AI chats. Runs locally.",
+  "version": "1.0.0",
+  "action": {
+    "default_popup": "guard.html",
+    "default_title": "QADR Guard"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://claude.ai/*",
+        "https://chatgpt.com/*",
+        "https://gemini.google.com/*",
+        "https://copilot.microsoft.com/*",
+        "https://chat.deepseek.com/*",
+        "https://www.perplexity.ai/*"
+      ],
+      "js": [
+        "engine.js",
+        "word.js",
+        "common.js",
+        "i18n.js",
+        "completion-i18n.js",
+        "common-i18n.js",
+        "guard-i18n.js",
+        "import-i18n.js",
+        "protect.js"
+      ],
+      "run_at": "document_start"
+    }
+  ],
+  "content_security_policy": {
+    "extension_pages": "default-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"
+  }
 }

@@ -1,7 +1,7 @@
-let kept=new Set(),historyStack=[]
+let kept=new Set(),historyStack=[],classifications=new Map()
 const position=h=>h.a+':'+h.b
 function snapshot(){
- historyStack.push({manual:manual.slice(),kept:new Set(kept)})
+ historyStack.push({manual:manual.slice(),kept:new Set(kept),classifications:new Map(classifications)})
  if(historyStack.length>40)historyStack.shift()
 }
 function fields(text){
@@ -23,17 +23,37 @@ function updateReview(counts){
   block.append(label,line,status);$('compare').append(block)
  }
  $('undo').disabled=!historyStack.length
- $('restore').disabled=!kept.size&&!manual.length
+ $('restore').disabled=!kept.size&&!manual.length&&!classifications.size
  $('notice').textContent=kept.size?kept.size+' detected span(s) left visible by reviewer. Check before sharing.':''
  $('notice').hidden=!kept.size
+ const rows=Object.entries(counts).map(([category,occurrences])=>{
+  const group=result.hits.filter(h=>h.t===category)
+  return {category,occurrences,unique:new Set(group.map(h=>h.token)).size,protected:occurrences,
+   methods:[...new Set(group.flatMap(h=>h.sources||[h.why==='Local name model'?'legacy_model':'pattern']))],
+   review:category==='MANUAL'?'manual':'pending'}
+ })
+ $('typeReport').replaceChildren()
+ const t=document.createElement('table'),head=t.insertRow()
+ for(const label of ['Category / النوع','Occurrences','Unique','Protected','Method','Review']){
+  const cell=document.createElement('th');cell.textContent=label;head.append(cell)
+ }
+ for(const r of rows){
+  const tr=t.insertRow()
+  for(const value of [types[r.category]||r.category,r.occurrences,r.unique,r.protected,r.methods.join(' + '),r.review])
+   tr.insertCell().textContent=value
+ }
+ $('typeReport').append(t)
  $('report').onclick=()=>{
-  let report={version:'Satr C4 2.0',mode:$('mode').value,maskedByType:counts,distinctTokens:result.unique,keptByReviewer:kept.size,operation:states[0],amount:states[1]}
+  const report={version:'SATR-C4-RC1',mode:$('mode').value,maskedByType:counts,
+    distinctTokens:result.unique,keptByReviewer:kept.size,operation:states[0],amount:states[1],
+    categories:rows,reviewedClassifications:Object.fromEntries([...classifications.values()].map(type=>[type,[...classifications.values()].filter(t=>t===type).length])),utility:SatrUtility.tasks.map(task=>{const c=SatrUtility.compare(raw,result.out,task);return {task,scored:c.total,preserved:c.protected_correct,reference:'original deterministic extraction; not model accuracy'}}),automaticAccuracy:'not measured for this document',mappingIncluded:false}
   download(JSON.stringify(report,null,2),'satr-review.json')
  }
+
 }
 function download(content,name){
  const a=document.createElement('a')
  a.href=URL.createObjectURL(new Blob([content],{type:'application/octet-stream'}))
  a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
 }
-function resetReview(){manual=[];kept.clear();historyStack=[]}
+function resetReview(){manual=[];kept.clear();classifications.clear();historyStack=[]}

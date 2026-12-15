@@ -1,0 +1,42 @@
+'use strict';
+const {chromium}=require('playwright-core'),assert=require('node:assert/strict'),fs=require('node:fs');
+const {createServer}=require('../gateway/chat-server.cjs');
+let browser;const port=18792,origin=`http://127.0.0.1:${port}`,sent=[];
+const server=createServer({port,model:'synthetic-mock',provider:async p=>{sent.push(p);return p.contents.at(-1).parts[0].text;}});
+(async()=>{
+ await new Promise(r=>server.listen(port,'127.0.0.1',r));
+ browser=await chromium.launch({executablePath:process.env.CHROMIUM||'C:/Program Files/Google/Chrome/Application/chrome.exe',headless:true});
+ const page=await browser.newPage({viewport:{width:1400,height:1000}}),errors=[];page.on('pageerror',e=>errors.push(e.message));
+ await page.route('**/*',r=>r.request().url().startsWith(origin)||r.request().url().startsWith('blob:')?r.continue():r.abort());
+ await page.goto(origin);await page.waitForFunction(()=>document.getElementById('chatRuntime').textContent.includes('synthetic-mock'));
+ assert(await page.isVisible('#chatWorkspace'));await page.click('#chatDemo');await page.check('#chatSynthetic');await page.click('#chatPrepare');await page.waitForSelector('#chatReview:not([hidden])');
+ assert(!await page.innerText('#chatPayload').then(s=>s.includes('amine.benali@example.test')));assert.equal(sent.length,0);
+ await page.fill('#chatPrompt','Résume ce document.');assert(await page.isHidden('#chatReview'));await page.click('#chatPrepare');await page.waitForSelector('#chatReview:not([hidden])');await page.click('#chatSend');await page.waitForSelector('#chatResponse:not([hidden])');assert.equal(sent.length,1);assert(!JSON.stringify(sent).includes('amine.benali@example.test'));
+ await page.click('#chatRestore');await page.waitForSelector('#chatRestored:not([hidden])');assert((await page.innerText('#chatRestored')).includes('amine.benali@example.test'));
+ await page.fill('#chatPrompt','Continue.');await page.click('#chatPrepare');await page.waitForSelector('#chatReview:not([hidden])');assert(!await page.innerText('#chatPayload').then(s=>s.includes('amine.benali@example.test')));
+ console.log('PASS browser approval, edit invalidation, response and isolated restoration');
+ await page.evaluate(()=>{const original=readLocalDocument;readLocalDocument=async(...args)=>{await new Promise(r=>setTimeout(r,700));return original(...args);};});
+ await page.setInputFiles('#chatFile',{name:'slow.txt',mimeType:'text/plain',buffer:Buffer.from('Email: slow@example.test')});
+ assert(await page.isDisabled('#chatPrepare'));assert.equal(await page.inputValue('#chatDocument'),'');
+ await page.waitForFunction(()=>document.getElementById('chatDocument').value.includes('slow@example.test'));
+ assert.equal(await page.isDisabled('#chatPrepare'),false);
+ console.log('PASS attachment extraction blocks review and clears the previous document');
+ await page.click('#chatNew');await page.waitForFunction(()=>document.getElementById('chatStatus').textContent.includes('cleared'));
+ await page.setInputFiles('#chatFile','.tools/final-fixtures/all-parts.docx');await page.waitForFunction(()=>document.getElementById('chatDocument').value.includes('header@example.invalid'));
+ await page.fill('#chatPrompt','Résume le document.');await page.check('#chatSynthetic');await page.click('#chatPrepare');await page.waitForSelector('#chatReview:not([hidden])');assert(!await page.innerText('#chatPayload').then(s=>s.includes('header@example.invalid')));
+ console.log('PASS DOCX attachment protects auxiliary-part email');
+ const maker=await browser.newPage();await maker.setContent('<p>Email: pdf.person@example.test</p><p dir="rtl">مستند اصطناعي</p>');const pdf=await maker.pdf();await maker.close();
+ await page.setInputFiles('#chatFile',{name:'synthetic.pdf',mimeType:'application/pdf',buffer:pdf});await page.waitForFunction(()=>document.getElementById('chatDocument').value.includes('pdf.person@example.test'));
+ await page.click('#chatPrepare');await page.waitForSelector('#chatReview:not([hidden])');assert(!await page.innerText('#chatPayload').then(s=>s.includes('pdf.person@example.test')));console.log('PASS PDF attachment protects synthetic email locally');
+ for(const lang of ['ar','fr','en']){await page.selectOption('#language',lang);await page.setViewportSize({width:390,height:844});assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));assert.equal(await page.locator('html').getAttribute('dir'),lang==='ar'?'rtl':'ltr');}
+ await page.setViewportSize({width:1400,height:1000});await page.click('#ws');assert(await page.isVisible('#workspace'));await page.check('#workspaceReviewed');assert.equal(await page.isDisabled('#save'),false);
+ assert.deepEqual(errors,[]);console.log('PASS AR/FR/EN, mobile layout and standalone Documents regression');
+ await page.click('#chatTab');
+ for(const theme of ['dark','light']){await page.selectOption('#appearance',theme);assert.equal(await page.locator('html').getAttribute('data-theme'),theme);await page.reload();assert.equal(await page.locator('html').getAttribute('data-theme'),theme);assert.equal(await page.inputValue('#appearance'),theme);}
+ await page.selectOption('#appearance','system');await page.emulateMedia({colorScheme:'dark'});await page.waitForFunction(()=>document.documentElement.dataset.theme==='dark');assert.equal(await page.locator('html').getAttribute('data-theme'),'dark');await page.emulateMedia({colorScheme:'light'});await page.waitForFunction(()=>document.documentElement.dataset.theme==='light');assert.equal(await page.locator('html').getAttribute('data-theme'),'light');
+ await page.selectOption('#appearance','dark');await page.selectOption('#language','ar');await page.setViewportSize({width:390,height:844});assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+ fs.mkdirSync('test-results',{recursive:true});await page.screenshot({path:'test-results/qadr-dark-mobile.png',fullPage:true});
+ await page.setViewportSize({width:1400,height:1000});await page.screenshot({path:'test-results/qadr-dark.png',fullPage:true});await page.selectOption('#appearance','light');await page.screenshot({path:'test-results/qadr-light.png',fullPage:true});assert.deepEqual(errors,[]);
+ console.log('PASS appearance persistence, system changes, dark RTL mobile and both theme screenshots');
+ fs.mkdirSync('test-results',{recursive:true});await page.screenshot({path:'test-results/chat-workspace.png',fullPage:true});
+})().catch(e=>{console.error(e.stack);process.exitCode=1;}).finally(async()=>{await browser?.close();server.closeAllConnections();server.close();});
